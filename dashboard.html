@@ -80,7 +80,7 @@
 <body>
 <div class="header">
   <h1>Jeff Analytics — MerchantBots</h1>
-  <div class="updated" id="updatedBadge">Updated 20 Dec 2026, 6:25 PM IST</div>
+  <div class="updated" id="updatedBadge">Updated 21 Dec 2026, 12:12 AM IST</div>
 </div>
 
 <!-- Section 1: Goal Pacing Banner -->
@@ -88,24 +88,24 @@
   <!-- Tile 1: Meetings This Week -->
   <div class="goal-tile">
     <div class="goal-heading">Meetings This Week</div>
-    <div class="goal-value num">4</div>
+    <div class="goal-value num">0</div>
     <div class="goal-of">of 30 goal</div>
-    <div class="progress"><div class="progress-fill fill-red" style="width: 13.33%"></div></div>
-    <span class="badge red">13% · BEHIND</span>
+    <div class="progress"><div class="progress-fill fill-red" style="width: 0.00%"></div></div>
+    <span class="badge red">0% · BEHIND</span>
   </div>
   <!-- Tile 2: Pos. Replies This Week -->
   <div class="goal-tile">
     <div class="goal-heading">Pos. Replies This Week</div>
-    <div class="goal-value num">7</div>
+    <div class="goal-value num">0</div>
     <div class="goal-of">of 100 goal</div>
-    <div class="progress"><div class="progress-fill fill-red" style="width: 7.00%"></div></div>
-    <span class="badge red">7% · BEHIND</span>
+    <div class="progress"><div class="progress-fill fill-red" style="width: 0.00%"></div></div>
+    <span class="badge red">0% · BEHIND</span>
   </div>
   <!-- Tile 3: Meetings This Month -->
   <div class="goal-tile">
     <div class="goal-heading">Meetings This Month</div>
     <div class="goal-value num">17</div>
-    <div class="goal-of">of 120 goal · day 14/23</div>
+    <div class="goal-of">of 120 goal · day 15/23</div>
     <div class="progress"><div class="progress-fill fill-red" style="width: 14.17%"></div></div>
     <span class="badge red">14% · BEHIND</span>
   </div>
@@ -113,16 +113,17 @@
   <div class="goal-tile">
     <div class="goal-heading">Pos. Replies This Month</div>
     <div class="goal-value num">64</div>
-    <div class="goal-of">of 400 goal · day 14/23</div>
+    <div class="goal-of">of 400 goal · day 15/23</div>
     <div class="progress"><div class="progress-fill fill-red" style="width: 16.00%"></div></div>
     <span class="badge red">16% · BEHIND</span>
   </div>
-  <!-- Fresh queries this build, Sun Dec 20 2026 ~6:35 PM IST. Week Dec 14-20 (through today; all 5 Mon-Fri
-       sending weekdays elapsed, Sat/Sun have no sends): 4 meetings / 7 positive replies, unchanged from the
-       prior (Dec 19 6:26 PM) build since Dec 19-20 contributed nothing. Elapsed weekday fraction 5/5=1.00 ->
-       both RED BEHIND. Month Dec 1-20: 17 meetings / 64 positive replies, day 14/23 weekdays elapsed (last
-       elapsed weekday Dec 18) -> ratio 0.233 (meetings) / 0.263 (pos. replies), both RED BEHIND. Unchanged
-       from prior build (no new weekday data since Dec 18). -->
+  <!-- Fresh queries this build, Mon Dec 21 2026 ~12:04 AM IST. The current Mon-Sun week (Dec 21-27) just
+       started minutes before this build ran, so the weekly goal query (date_from=date_to=Dec 21) returned
+       "No data found" -> 0 meetings / 0 positive replies. Genuinely zero, not missing: 0/0 elapsed weekdays
+       this week so far -> both trivially RED BEHIND. Month Dec 1-21: 17 meetings / 64 positive replies
+       (unchanged from the prior Dec 20 6:25 PM build, which also read 17/64 -- no new weekday volume since
+       Dec 18, the last elapsed weekday before today), day 15/23 weekdays elapsed (today, Mon, counts) ->
+       ratio (17/120)/(15/23)=0.217 and (64/400)/(15/23)=0.245, both RED BEHIND. -->
 </div>
 
 <!-- Tabs -->
@@ -242,8 +243,8 @@
 
 <script>
 // ============= DATA =============
-// All figures pulled fresh from the Jeff Analytics MCP this build (cloud scheduled routine, Sun Dec 20 2026
-// ~6:25 PM IST). Nothing carried forward from any prior build — every number below traces to a fresh
+// All figures pulled fresh from the Jeff Analytics MCP this build (cloud scheduled routine, Mon Dec 21 2026
+// ~12:04 AM IST). Nothing carried forward from any prior build — every number below traces to a fresh
 // smartlead_query_funnel call run this cycle. smartlead_metric_definitions was re-checked fresh: genuine_replies
 // / genuine_reply_rate / genuine_replies_email_1 remain absent from the catalog (EQU-650 merged genuine+auto
 // replies into a single "reply" class). total_replies / reply_rate / replies_email_1 stand in throughout under
@@ -253,49 +254,50 @@
 // MCP when filtered or grouped by client_id — confirmed again this cycle — so only raw counts were requested
 // and every rate on the dashboard is computed client-side from those counts.
 //
-// MCP RELIABILITY: goal banner, 16-day daily (2A/2B), and all 5 Series Performance windows succeeded on first
-// try. The bulk granularity=weekly call across the 10 complete MB weeks + current week timed out 3x (full span,
-// then two halves); fell back to 11 individual single-week calls, all of which succeeded. Cohort mode timed out
-// on every attempt (16-day probe, two half-window retries, a minimal 1-day/2-metric probe) — continuing the
-// outage seen since Dec 11. Cohort toggles disabled this cycle; dailyCohort/weeklyCohort are empty, not stale.
+// MCP RELIABILITY: goal banner, 16-day daily (2A/2B), and the Series Performance "last1-4" windows succeeded
+// on first try; "cur" (today, Dec 21) correctly returned "No data found" (see WEEK STATE below). The bulk
+// granularity=weekly call across the 10 complete MB weeks + current partial week timed out once; fell back to
+// 11 individual single-week calls, all of which succeeded. Cohort mode timed out again on a probe (2-metric,
+// 2-day window) — continuing the outage seen since Dec 11 (11th straight build with cohort unavailable).
+// Cohort toggles disabled this cycle; dailyCohort/weeklyCohort are empty, not stale.
 //
-// WEEK/MONTH STATE: today is Sun Dec 20, ~6:25 PM IST, the last day of the Mon-Sun week that started Dec 14.
-// All 5 Mon-Fri sending weekdays already elapsed (Sat/Sun have no sends), so this week is rendered as COMPLETE
-// (no "(partial)" tag) in Weekly Review, Series Performance "Current week", and Jeff Clients — never muted.
-// Week-to-date: 4 meetings / 7 positive replies, unchanged from the prior (Dec 19 6:26 PM) build since Dec 19-20
-// added nothing. Elapsed weekday fraction 5/5=1.00 -> both RED BEHIND on the 30-meeting/100-positive-reply goal.
-// December MTD: day 14/23 weekdays elapsed, 17 meetings / 64 positive replies, unchanged for the same reason.
-// Monthly ratio: (17/120)/(14/23)=0.233 and (64/400)/(14/23)=0.263, both RED BEHIND.
+// WEEK/MONTH STATE: this build ran ~4 minutes after midnight IST on Mon Dec 21 — the Mon-Sun week of Dec 21-27
+// had just started. The weekly goal query (date_from=date_to=Dec 21) and the Series Performance "cur" query
+// both returned "No data found": genuinely zero elapsed sending time this week, not missing data. Week-to-date:
+// 0 meetings / 0 positive replies -> both trivially RED BEHIND. December MTD: day 15/23 weekdays elapsed (today,
+// a Monday, counts), 17 meetings / 64 positive replies — unchanged from the prior (Dec 20 6:25 PM) build, since
+// no weekday volume landed between then and midnight. Monthly ratio: (17/120)/(15/23)=0.217 and
+// (64/400)/(15/23)=0.245, both RED BEHIND. The Dec 14-20 week, complete as of yesterday, now holds the top
+// "complete week" slot in Weekly Review / Series Performance "Last 1 week" / Jeff Clients — not muted, labelled
+// plainly (no partial tag, it's done).
 //
-// RECONCILIATION (substitute for Spot Check 1, which is N/A — see below): current-week Weekly Review row ties
-// out exactly to the Series Performance "cur" sum on every field (prospects 5299+6253=11552, emails
-// 10866+11919=22785, replies 275+716=991, replies_email_1 232+668=900, bounces 223+208=431, pos 1+4+1+1=7,
-// meet 2+0+1+1=4). Last-1-week also ties out exactly (prospects 13596, emails 26055, replies 715, pos 23,
-// meet 7). Last-2/3/4-weeks reproduce the same standing total_replies/smtp_bounces shortfall vs. a per-week
-// sum seen in every prior build (lead-campaign-pair dedup collapsing across week boundaries, not a bug):
-// Last 2: 39 replies/9 bounces short; Last 3: 76/29 short; Last 4: 102/46 short — prospects/emails/CRM counts
-// tie out exactly at every window. PASS, no new discrepancy.
+// RECONCILIATION (substitute for Spot Check 1, which is N/A — see below): Series Performance "Last 1 week"
+// (Dec 14-20) ties out exactly to the Weekly Review Dec 14 row on every field — prospects 5299+6253=11552,
+// emails 10866+11919=22785, e1s 5299+6253=11552, replies 275+718=993, replies_email_1 234+670=904,
+// bounces 223+208=431, pos 1+4+1+1=7, meet 2+0+1+1=4. "Last 2 weeks" (Dec 7-20) reproduces the same standing
+// total_replies/smtp_bounces shortfall vs. summing the two weekly rows seen in every prior build (lead-campaign
+// dedup collapsing across week boundaries, not a bug): 31 replies / 12 bounces short — prospects, emails,
+// replies_email_1, and all CRM counts tie out exactly. PASS, no new discrepancy.
 //
 // ANOMALY (standing): email_3_sent is 0 on every rendered day again. "Ghost" rows with near-zero SmartLead
 // volume but real CRM credit (5B, 13G, unlinked "—") continue to surface across the Series Performance windows
 // — none are on CLAUDE.md's active MB series list (6, 10, 11, 13) — rendered full white per spec regardless.
-// Series 10 shows zero activity in all 5 windows again, now 9+ consecutive builds since Dec 17 despite being
+// Series 10 shows zero activity in all 5 windows again, now 11+ consecutive builds since Dec 17 despite being
 // on CLAUDE.md's "active" list — worth a direct look.
 //
-// STANDOUT (unchanged — Last-4-weeks window still ends Dec 13, a complete week): booking rate (crm_meetings_booked
-// / prospects_reached) — 13H: 6/2,226 = 0.270% vs 6E: 15/42,040 = 0.0357% (~7.6x) and 11B: 5/44,115 = 0.0113%
-// (~23.8x).
+// STANDOUT (Last-4-weeks window now Nov 23-Dec 20): booking rate (crm_meetings_booked / prospects_reached) —
+// 13H: 7/2,226 = 0.314% vs 6E: 12/33,260 = 0.0361% (~8.7x) and 11B: 2/34,522 = 0.0058% (~54x — 11B's booking
+// rate cratered this window: 0 new meetings since the Nov 16-22 week while prospects kept climbing).
 //
-// SPOT CHECK 1 (transition-period weekly prospects): N/A — the rendered weekly window (Oct 5 - Dec 20 2026) is
+// SPOT CHECK 1 (transition-period weekly prospects): N/A — the rendered weekly window (Oct 12 - Dec 27 2026) is
 // entirely after both the Nexus (2026-03-30) and Mr. Prime (2026-04-15) transition dates; none of the four
 // transition-period weeks the check specifies appear in this table. Substitute cross-reconciliation above PASSES.
 const cohortAvailable = false;
 
-// Daily 16-day data (activity mode) — Dec 4 - Dec 19, MB clients 108917,82914,51431,33748
+// Daily 16-day data (activity mode) — Dec 5 - Dec 20, MB clients 108917,82914,51431,33748
 // Fields: prospects (prospects_reached), emails (total_emails_sent), replies (total_replies),
 // e1s (email_1_sent), e1r (replies_email_1), pos (crm_positive_replies), meet (crm_meetings_booked)
 const dailyActivity = [
-  {d:"2026-12-04",dow:"Fri",prospects:3584,emails:6723, replies:299,e1s:3584,e1r:237,pos:7, meet:0},
   {d:"2026-12-05",dow:"Sat",prospects:0,   emails:2,    replies:38, e1s:0,   e1r:5,  pos:1, meet:0},
   {d:"2026-12-06",dow:"Sun",prospects:0,   emails:0,    replies:24, e1s:0,   e1r:7,  pos:0, meet:0},
   {d:"2026-12-07",dow:"Mon",prospects:2636,emails:5203, replies:177,e1s:2636,e1r:136,pos:4, meet:1},
@@ -311,14 +313,14 @@ const dailyActivity = [
   {d:"2026-12-17",dow:"Thu",prospects:2474,emails:4756, replies:250,e1s:2474,e1r:214,pos:0, meet:0},
   {d:"2026-12-18",dow:"Fri",prospects:2368,emails:4396, replies:156,e1s:2368,e1r:123,pos:0, meet:3},
   {d:"2026-12-19",dow:"Sat",prospects:0,   emails:0,    replies:8,  e1s:0,   e1r:3,  pos:0, meet:0},
+  {d:"2026-12-20",dow:"Sun",prospects:0,   emails:0,    replies:6,  e1s:0,   e1r:6,  pos:0, meet:0},
 ];
 
 // Daily 16-day data (cohort mode) — UNAVAILABLE this build (see MCP RELIABILITY note above).
 const dailyCohort = [];
 
-// Sequence step data (activity) — Dec 4 - Dec 19. email_3_sent is 0 on every single day — see ANOMALY note.
+// Sequence step data (activity) — Dec 5 - Dec 20. email_3_sent is 0 on every single day — see ANOMALY note.
 const sequence = [
-  {d:"2026-12-04",dow:"Fri",e1:3584,e2:3131,e3:0,pos:7},
   {d:"2026-12-05",dow:"Sat",e1:0,   e2:0,   e3:0,pos:1},
   {d:"2026-12-06",dow:"Sun",e1:0,   e2:0,   e3:0,pos:0},
   {d:"2026-12-07",dow:"Mon",e1:2636,e2:2563,e3:0,pos:4},
@@ -334,16 +336,19 @@ const sequence = [
   {d:"2026-12-17",dow:"Thu",e1:2474,e2:2282,e3:0,pos:0},
   {d:"2026-12-18",dow:"Fri",e1:2368,e2:2028,e3:0,pos:0},
   {d:"2026-12-19",dow:"Sat",e1:0,   e2:0,   e3:0,pos:0},
+  {d:"2026-12-20",dow:"Sun",e1:0,   e2:0,   e3:0,pos:0},
 ];
 
-// Weekly data (activity) — MB clients. Row 0 is the current week (Mon Dec 14 - Sun Dec 20), queried through
-// today; all 5 sending weekdays elapsed, so partial:false. Rows 1-10 are the last 10 complete weeks
-// (Oct 5 - Dec 13), each pulled as its own single-week granularity=weekly call after the bulk call timed out.
+// Weekly data (activity) — MB clients. Row 0 is the current PARTIAL week (Mon Dec 21 - Sun Dec 27); this build
+// ran ~4 min after midnight IST on Dec 21, so the query (weekly, Dec 21-27) returned "No data found" -> all
+// zero, partial:true. Rows 1-10 are the last 10 complete weeks (Oct 12 - Dec 20), each pulled as its own
+// single-week granularity=weekly call after the bulk call across the full span timed out once.
 // All 11 rendered weeks fall after both the Nexus (2026-03-30) and Mr. Prime (2026-04-15) transition dates —
 // no transition-date adjustment applies (Spot Check 1: N/A — see note above).
 // Fields: w (Mon), partial, prospects, unique, emails, e1s, replies, e1r, bounces, pos, meet
 const weeklyActivity = [
-  {w:"2026-12-14",partial:false,prospects:11552,unique:11508,emails:22785,e1s:11552,replies:991, e1r:900, bounces:431, pos:7, meet:4},
+  {w:"2026-12-21",partial:true, prospects:0,    unique:0,    emails:0,    e1s:0,    replies:0,   e1r:0,   bounces:0,   pos:0, meet:0},
+  {w:"2026-12-14",partial:false,prospects:11552,unique:11508,emails:22785,e1s:11552,replies:993, e1r:904, bounces:431, pos:7, meet:4},
   {w:"2026-12-07",partial:false,prospects:13596,unique:13495,emails:26055,e1s:13596,replies:715, e1r:596, bounces:515, pos:23,meet:7},
   {w:"2026-11-30",partial:false,prospects:19738,unique:18999,emails:32701,e1s:19738,replies:1938,e1r:1819,bounces:1095,pos:38,meet:9},
   {w:"2026-11-23",partial:false,prospects:25122,unique:22834,emails:45593,e1s:25122,replies:729, e1r:602, bounces:973, pos:19,meet:3},
@@ -353,60 +358,58 @@ const weeklyActivity = [
   {w:"2026-10-26",partial:false,prospects:30752,unique:29244,emails:59390,e1s:30752,replies:1007,e1r:797, bounces:1221,pos:77,meet:18},
   {w:"2026-10-19",partial:false,prospects:30359,unique:26331,emails:55375,e1s:30359,replies:822, e1r:665, bounces:917, pos:40,meet:12},
   {w:"2026-10-12",partial:false,prospects:24001,unique:23985,emails:50382,e1s:24001,replies:1068,e1r:800, bounces:1010,pos:31,meet:4},
-  {w:"2026-10-05",partial:false,prospects:26069,unique:25311,emails:50802,e1s:26069,replies:1223,e1r:1022,bounces:782, pos:31,meet:13},
 ];
 
 // Weekly data (cohort) — UNAVAILABLE this build (see MCP RELIABILITY note above).
 const weeklyCohort = [];
 
-// Series performance — group_by=series,sub_series, granularity=all, filtered to MB clients. "cur" is the
-// current Dec 14-20 window; Last 1/2/3/4 weeks each end Dec 13. Ties out exactly to the Weekly Review rows
-// (see RECONCILIATION note above).
+// Series performance — group_by=series,sub_series, granularity=all, filtered to MB clients. "cur" (today,
+// Dec 21) returned "No data found" -- genuinely empty, rendered via the existing "No sends yet this window"
+// placeholder. Last 1 week = Dec 14-20; Last 2/3/4 extend back from Dec 20. Last 1 week ties out exactly to
+// the Weekly Review Dec 14 row (see RECONCILIATION note above).
 const seriesByView = {
-  cur: { label: "Current week — Dec 14 – Dec 20", rows: [
-    {series:"6", sub:"E",r:5299,e:10866,tr:275,re1:232,sb:223,pos:1,meet:2},
-    {series:"11",sub:"B",r:6253,e:11919,tr:716,re1:668,sb:208,pos:4,meet:0},
+  cur: { label: "Current week (partial) — Dec 21 – Dec 27", rows: [
+  ]},
+  "1": { label: "Last 1 week — Dec 14 – Dec 20", rows: [
+    {series:"6", sub:"E",r:5299,e:10866,tr:275,re1:234,sb:223,pos:1,meet:2},
+    {series:"11",sub:"B",r:6253,e:11919,tr:718,re1:670,sb:208,pos:4,meet:0},
     {series:"5", sub:"B",r:0,   e:0,   tr:0,  re1:0, sb:0, pos:1,meet:1},
     {series:"13",sub:"H",r:0,   e:0,   tr:0,  re1:0, sb:0, pos:1,meet:1},
   ]},
-  "1": { label: "Last 1 week — Dec 7 – Dec 13", rows: [
-    {series:"6", sub:"E",r:6629,e:12593,tr:278,re1:215,sb:280,pos:15,meet:5},
-    {series:"11",sub:"B",r:6915,e:13406,tr:435,re1:380,sb:225,pos:6,meet:0},
-    {series:"13",sub:"G",r:0,   e:2,   tr:0,  re1:0, sb:0, pos:0,meet:0},
-    {series:"13",sub:"H",r:52,  e:54,  tr:2,  re1:1, sb:10,pos:1,meet:1},
-    {series:"—", sub:"",r:0,    e:0,   tr:0,  re1:0, sb:0, pos:1,meet:1},
-  ]},
-  "2": { label: "Last 2 weeks — Nov 30 – Dec 13", rows: [
-    {series:"6", sub:"E",r:15241,e:27055,tr:1448,re1:1338,sb:657,pos:31,meet:8},
-    {series:"11",sub:"B",r:15867,e:29448,tr:1117,re1:1028,sb:515,pos:11,meet:1},
+  "2": { label: "Last 2 weeks — Dec 7 – Dec 20", rows: [
+    {series:"6", sub:"E",r:11928,e:23459,tr:540, re1:449, sb:499,pos:16,meet:7},
+    {series:"11",sub:"B",r:13168,e:25325,tr:1135,re1:1050,sb:425,pos:10,meet:0},
     {series:"13",sub:"G",r:0,    e:2,    tr:0,   re1:0,   sb:0,  pos:0, meet:0},
-    {series:"13",sub:"H",r:2226, e:2251, tr:49,  re1:49,  sb:429,pos:18,meet:6},
+    {series:"13",sub:"H",r:52,   e:54,   tr:2,   re1:1,   sb:10, pos:2, meet:2},
+    {series:"5", sub:"B",r:0,    e:0,    tr:0,   re1:0,   sb:0,  pos:1, meet:1},
     {series:"—", sub:"",r:0,     e:0,    tr:0,   re1:0,   sb:0,  pos:1, meet:1},
   ]},
-  "3": { label: "Last 3 weeks — Nov 23 – Dec 13", rows: [
-    {series:"6", sub:"E",r:27961,e:48855,tr:1951,re1:1793,sb:1102,pos:43,meet:10},
-    {series:"11",sub:"B",r:28269,e:53241,tr:1306,re1:1175,sb:1023,pos:18,meet:2},
-    {series:"13",sub:"G",r:0,    e:2,    tr:0,   re1:0,   sb:0,   pos:0, meet:0},
-    {series:"13",sub:"H",r:2226, e:2251, tr:49,  re1:49,  sb:429, pos:18,meet:6},
-    {series:"—", sub:"",r:0,     e:0,    tr:0,   re1:0,   sb:0,   pos:1, meet:1},
+  "3": { label: "Last 3 weeks — Nov 30 – Dec 20", rows: [
+    {series:"6", sub:"E",r:20540,e:37921,tr:1707,re1:1571,sb:876,pos:32,meet:10},
+    {series:"11",sub:"B",r:22120,e:41367,tr:1816,re1:1697,sb:715,pos:15,meet:1},
+    {series:"13",sub:"G",r:0,    e:2,    tr:0,   re1:0,   sb:0,  pos:0, meet:0},
+    {series:"13",sub:"H",r:2226, e:2251, tr:49,  re1:49,  sb:429,pos:19,meet:7},
+    {series:"5", sub:"B",r:0,    e:0,    tr:0,   re1:0,   sb:0,  pos:1, meet:1},
+    {series:"—", sub:"",r:0,     e:0,    tr:0,   re1:0,   sb:0,  pos:1, meet:1},
   ]},
-  "4": { label: "Last 4 weeks — Nov 16 – Dec 13", rows: [
-    {series:"6", sub:"E",r:42040,e:76372,tr:2283,re1:2065,sb:1863,pos:57,meet:15},
-    {series:"11",sub:"B",r:44115,e:82879,tr:1538,re1:1368,sb:1713,pos:31,meet:5},
-    {series:"13",sub:"G",r:0,    e:11,   tr:0,   re1:0,   sb:0,   pos:0, meet:1},
-    {series:"13",sub:"H",r:2226, e:2251, tr:49,  re1:49,  sb:429, pos:18,meet:6},
-    {series:"5", sub:"B",r:0,    e:0,    tr:0,   re1:0,   sb:0,   pos:1, meet:0},
+  "4": { label: "Last 4 weeks — Nov 23 – Dec 20", rows: [
+    {series:"6", sub:"E",r:33260,e:59721,tr:2210,re1:2025,sb:1321,pos:44,meet:12},
+    {series:"11",sub:"B",r:34522,e:65160,tr:2003,re1:1843,sb:1223,pos:22,meet:2},
+    {series:"13",sub:"G",r:0,    e:2,    tr:0,   re1:0,   sb:0,   pos:0, meet:0},
+    {series:"13",sub:"H",r:2226, e:2251, tr:49,  re1:49,  sb:429, pos:19,meet:7},
+    {series:"5", sub:"B",r:0,    e:0,    tr:0,   re1:0,   sb:0,   pos:1, meet:1},
     {series:"—", sub:"",r:0,     e:0,    tr:0,   re1:0,   sb:0,   pos:1, meet:1},
   ]},
 };
 
-// Jeff clients weekly (activity) — last 4 complete weeks + current week (Dec 14-20), client_id=25946,25948,223329.
+// Jeff clients weekly (activity) — last 4 complete weeks + current PARTIAL week (Dec 21-27, "No data found" ->
+// zero), client_id=25946,25948,223329.
 const jeffWeekly = [
+  {w:"2026-12-21",partial:true, prospects:0,   emails:0,   e1s:0,   replies:0,  e1r:0,  bounces:0,  pos:0,meet:0},
   {w:"2026-12-14",partial:false,prospects:4385,emails:7870,e1s:4385,replies:266,e1r:238,bounces:170,pos:1,meet:0},
   {w:"2026-12-07",partial:false,prospects:4632,emails:8008,e1s:4632,replies:222,e1r:187,bounces:176,pos:1,meet:0},
   {w:"2026-11-30",partial:false,prospects:5455,emails:9894,e1s:5455,replies:381,e1r:337,bounces:219,pos:3,meet:0},
   {w:"2026-11-23",partial:false,prospects:5471,emails:9896,e1s:5471,replies:198,e1r:146,bounces:251,pos:1,meet:0},
-  {w:"2026-11-16",partial:false,prospects:5378,emails:9897,e1s:5378,replies:117,e1r:84, bounces:227,pos:0,meet:0},
 ];
 
 // ============= HELPERS =============
