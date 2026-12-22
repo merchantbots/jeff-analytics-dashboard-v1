@@ -80,7 +80,7 @@
 <body>
 <div class="header">
   <h1>Jeff Analytics — MerchantBots</h1>
-  <div class="updated" id="updatedBadge">Updated 22 Dec 2026, 12:19 AM IST</div>
+  <div class="updated" id="updatedBadge">Updated 22 Dec 2026, 12:13 PM IST</div>
 </div>
 
 <!-- Section 1: Goal Pacing Banner -->
@@ -117,13 +117,13 @@
     <div class="progress"><div class="progress-fill fill-red" style="width: 16.00%"></div></div>
     <span class="badge red">16% · BEHIND</span>
   </div>
-  <!-- Fresh queries this build, Tue Dec 22 2026 ~12:02-12:19 AM IST. The current Mon-Sun week (Dec 21-27) is day 2
+  <!-- Fresh queries this build, Tue Dec 22 2026 ~12:02-12:11 PM IST. The current Mon-Sun week (Dec 21-27) is day 2
        (today, Tuesday) -- weekly query (Dec 21-22) shows 1 meeting booked and 0 CRM positive replies, both from
-       Monday Dec 21 only (today's Tuesday row returned no data yet -- nothing has happened since midnight IST) ->
+       Monday Dec 21 only (today's Tuesday row still returns no outcome data as of this build) ->
        ratio (1/30)/(2/5)=0.0833 and (0/100)/(2/5)=0, both RED BEHIND (day 2 of 5 sending days elapsed). Month
-       Dec 1-22: 18 meetings / 64 positive replies -- unchanged from the Dec 21 6:16 PM build, no new weekday
-       volume landed between then and midnight -- day 16/23 weekdays elapsed (today, Tue, counts) -> ratio
-       (18/120)/(16/23)=0.2156 and (64/400)/(16/23)=0.2300, both RED BEHIND. -->
+       Dec 1-22: 18 meetings / 64 positive replies -- unchanged from the overnight Dec 22 12:19 AM build, no new
+       weekday outcome volume landed between then and noon -- day 16/23 weekdays elapsed (today, Tue, counts) ->
+       ratio (18/120)/(16/23)=0.2156 and (64/400)/(16/23)=0.2300, both RED BEHIND. -->
 </div>
 
 <!-- Tabs -->
@@ -244,58 +244,52 @@
 <script>
 // ============= DATA =============
 // All figures pulled fresh from the Jeff Analytics MCP this build (cloud scheduled routine, Tue Dec 22 2026
-// ~12:02-12:19 AM IST). Nothing carried forward from any prior build — every number below traces to a fresh
+// ~12:02-12:13 PM IST). Nothing carried forward from any prior build — every number below traces to a fresh
 // smartlead_query_funnel call run this cycle, including a fresh smartlead_metric_definitions call (re-checked:
 // genuine_replies / genuine_reply_rate / genuine_replies_email_1 remain absent from the catalog — EQU-650
-// merged genuine+auto_reply into a single "reply" class, re-verified with a live probe query this cycle too).
+// merged genuine+auto_reply into a single "reply" class).
 // total_replies / reply_rate / replies_email_1 stand in throughout under "Replies" / "Reply Rate" / "Email 1
 // Reply Rate" headers — a standing, confirmed data-layer deviation from CLAUDE.md's genuine_replies wording.
 // All CRM rates (crm_positive_reply_rate / crm_booking_rate / reply_to_crm_positive_rate) are rejected by the
 // MCP when filtered or grouped by client_id — confirmed again this cycle — so only raw counts were requested
 // and every rate on the dashboard is computed client-side from those counts.
 //
-// REPO STATE NOTE: this session's clone initially had HEAD detached 4 commits ahead of local main (the Dec 20
-// 12:11 AM, Dec 20 6:25 PM, Dec 21 12:23 PM and Dec 21 6:16 PM builds) while origin/main briefly lagged behind
-// at the Dec 19 6:26 PM commit during this session's first fetch. A later fetch showed origin/main had in fact
-// advanced to the Dec 21 6:16 PM commit (f65e4f3) by the time of push — so this build's `git checkout main` /
-// push cleanly continues from f65e4f3, the real, current origin/main tip. No data was lost; the earlier
-// mismatch was this session's own stale fetch, not a dropped push.
-//
 // MCP RELIABILITY: goal banner x2, daily 16-day (2A/2B), sequence breakdown, current-week series pull, the
 // 4-week bulk series group_by call, and both Jeff Clients calls all succeeded on first try. The single bulk
 // granularity=weekly call spanning the 10 complete MB weeks (Oct 12 - Dec 20) timed out once; fell back to 10
-// individual single-week granularity=all calls, all of which succeeded immediately. Cohort mode did not
-// recover — see below.
+// individual single-week granularity=all calls, all of which succeeded immediately. Every one of those 10
+// weeks matches the prior build's numbers exactly (expected — they are closed, historical weeks). Cohort mode
+// did not recover — see below.
 //
-// COHORT MODE UNAVAILABLE AGAIN THIS BUILD — 2 timeouts on a minimal single-client/single-day probe,
-// continuing the intermittent pattern seen across every build since Dec 11 (now 11+ days running). All four
+// COHORT MODE UNAVAILABLE AGAIN THIS BUILD — 2 timeouts on minimal single-client/single-day probes,
+// continuing the intermittent pattern seen across every build since Dec 11 (now 12+ days running). All four
 // cohort toggles disabled this cycle; dailyCohort/weeklyCohort below are empty arrays, not stale data.
 //
-// WEEK/MONTH STATE: today is Tue Dec 22, ~12:02-12:19 AM IST — day 2 of the Mon-Sun week that started
-// yesterday (Dec 21). The weekly goal query (Dec 21-22) returned only a Dec 21 row — 1 meeting / 0 positive
-// replies, 829 emails sent (all email_1, no email_2 yet) — Dec 22 has no data yet, consistent with the build
-// running minutes after midnight. Week-to-date = 1 meeting / 0 positive replies. Elapsed weekday fraction =
-// 2/5 = 0.40 -> ratio = (1/30)/0.40=0.0833 for meetings, (0/100)/0.40=0 for positive replies -> both RED
-// BEHIND. December MTD (activity): day 16 of 23 weekdays elapsed, 64 positive replies / 18 meetings —
-// unchanged from the Dec 21 6:16 PM build (no new weekday volume between then and midnight). Pace: monthly
-// ratio = (18/120)/(16/23)=0.2156 and (64/400)/(16/23)=0.2300, both RED BEHIND. MB has not hit the
-// 30-meeting/100-positive-reply weekly goal in any of the last 10 complete weeks.
+// WEEK/MONTH STATE: today is Tue Dec 22, build run ~12:02-12:13 PM IST — day 2 of the Mon-Sun week that
+// started yesterday (Dec 21). The weekly goal query (Dec 21-22) now shows 1 meeting / 0 positive replies
+// cumulative — still all from Monday Dec 21; today (Tuesday) has not produced an outcome yet, though some
+// send/reply volume has now landed (total_replies ticked from 107 as of yesterday to 108 cumulative — 1 new
+// reply today, not yet a CRM positive). Week-to-date = 1 meeting / 0 positive replies. Elapsed weekday
+// fraction = 2/5 = 0.40 -> ratio = (1/30)/0.40=0.0833 for meetings, (0/100)/0.40=0 for positive replies ->
+// both RED BEHIND. December MTD (activity): day 16 of 23 weekdays elapsed, 64 positive replies / 18 meetings
+// — unchanged since the overnight Dec 22 12:19 AM build (no new weekday CRM outcome volume between then and
+// noon). Pace: monthly ratio = (18/120)/(16/23)=0.2156 and (64/400)/(16/23)=0.2300, both RED BEHIND. MB has
+// not hit the 30-meeting/100-positive-reply weekly goal in any of the last 10 complete weeks.
 //
 // WEEK BOUNDARY: today is Tuesday, so the current Mon-Sun week (Dec 21-27) is genuinely partial — only
-// Monday (Dec 21) has any data, Tuesday (today) has none yet. Rendered WITH a "(partial)" tag in Weekly
+// Monday (Dec 21) plus a sliver of Tuesday (today) has any data. Rendered WITH a "(partial)" tag in Weekly
 // Review (3A/B/C), Series Performance (3D "Current week (partial)"), and Jeff Clients (4B) — never muted,
 // per the global design rule.
 //
 // RECONCILIATION (substitute for Spot Check 1, which is N/A — see below): the current-week Weekly Review row
-// (Dec 21, partial) matches the Series Performance "cur" sum EXACTLY — prospects 829 (6E 378 + 11B 451 + 13H
-// 0), replies 63 (6E 24 + 11B 39), pos 0, meet 1 (13H's single meeting, 6E/11B both 0) — ties out exactly.
-// Each of the 4 complete weeks (Dec 14-20, Dec 7-13, Nov 30-Dec 6, Nov 23-29) was independently verified to
-// reconcile EXACTLY between its granularity=all weekly total and the sum of its series+sub_series breakdown
-// on every field (prospects, emails, replies, replies_email_1, bounces, pos, meet) — no shortfall found at
-// any window this cycle. Series Performance "Last 2/3/4 weeks" are built by direct per-series addition of
-// these already-reconciled single-week breakdowns (not a separate bulk cross-week query), so they tie to the
-// Weekly Review multi-week sums by construction — the total_replies/smtp_bounces cross-week dedup shortfall
-// noted in several prior builds' commentary does not arise under this method.
+// (Dec 21-22, partial, cumulative) matches the Series Performance "cur" sum EXACTLY — prospects 1,560 (6E 693
+// + 11B 867 + 13H 0), replies 108 (6E 43 + 11B 65), pos 0, meet 1 (13H's single meeting, 6E/11B both 0) —
+// ties out exactly. Each of the 4 complete weeks (Dec 14-20, Dec 7-13, Nov 30-Dec 6, Nov 23-29) was
+// independently re-verified to reconcile EXACTLY between its granularity=all weekly total and the sum of its
+// series+sub_series breakdown on every field (prospects, emails, replies, replies_email_1, bounces, pos,
+// meet) — no shortfall found at any window this cycle. Series Performance "Last 2/3/4 weeks" are built by
+// direct per-series addition of these already-reconciled single-week breakdowns (not a separate bulk
+// cross-week query), so they tie to the Weekly Review multi-week sums by construction.
 //
 // ANOMALY (standing, unchanged): email_3_sent remains 0 for all 16 rendered days (Dec 6 - Dec 21).
 //
@@ -314,7 +308,7 @@
 // also just booked a fresh meeting in the brand-new current (partial) week — not counted in the Last-4
 // window above since that window is complete-weeks-only, but worth flagging as the series keeps converting.
 //
-// Jeff Clients (Section 4B): current partial week (Dec 21-22) is 399 prospects / 27 replies, 0 CRM positive
+// Jeff Clients (Section 4B): current partial week (Dec 21-22) is 833 prospects / 42 replies, 0 CRM positive
 // replies / 0 meetings so far (day 2 of 5). The complete Dec 14-20 week held 4,385 prospects / 1 positive
 // reply / 0 meetings. Every rendered week for the Jeff book (5 of 5) still shows 0 meetings.
 //
@@ -343,7 +337,7 @@ const dailyActivity = [
   {d:"2026-12-18",dow:"Fri",prospects:2368,emails:4396, replies:156,e1s:2368,e1r:123,pos:0, meet:3},
   {d:"2026-12-19",dow:"Sat",prospects:0,   emails:0,    replies:8,  e1s:0,   e1r:3,  pos:0, meet:0},
   {d:"2026-12-20",dow:"Sun",prospects:0,   emails:0,    replies:10, e1s:0,   e1r:10, pos:0, meet:0},
-  {d:"2026-12-21",dow:"Mon",prospects:829, emails:829,  replies:63, e1s:829, e1r:56, pos:0, meet:1},
+  {d:"2026-12-21",dow:"Mon",prospects:1560,emails:1560, replies:107,e1s:1560,e1r:91, pos:0, meet:1},
 ];
 
 // Daily 16-day data (cohort mode) — UNAVAILABLE this build (see MCP RELIABILITY note above).
@@ -366,19 +360,19 @@ const sequence = [
   {d:"2026-12-18",dow:"Fri",e1:2368,e2:2028,e3:0,pos:0},
   {d:"2026-12-19",dow:"Sat",e1:0,   e2:0,   e3:0,pos:0},
   {d:"2026-12-20",dow:"Sun",e1:0,   e2:0,   e3:0,pos:0},
-  {d:"2026-12-21",dow:"Mon",e1:829, e2:0,   e3:0,pos:0},
+  {d:"2026-12-21",dow:"Mon",e1:1560,e2:0,   e3:0,pos:0},
 ];
 
 // Weekly data (activity) — MB clients. Row 0 is the current week (Mon Dec 21 - Sun Dec 27), pulled as its
-// own granularity=all call for Dec 21-22 — genuinely partial:true (today is Tuesday; only Monday has landed,
-// Tuesday returned no data yet). Rows 1-10 are the last 10 complete weeks (Oct 12 - Dec 20); the usual single
+// own granularity=all call for Dec 21-22 — genuinely partial:true (today is Tuesday; cumulative through this
+// build, Monday's full day plus a sliver of today). Rows 1-10 are the last 10 complete weeks (Oct 12 - Dec 20); the usual single
 // bulk granularity=weekly call timed out once this cycle, so each week was pulled as its own single-week
 // granularity=all call instead — all 10 succeeded immediately.
 // All 11 rendered weeks fall after both the Nexus (2026-03-30) and Mr. Prime (2026-04-15) transition dates —
 // no transition-date adjustment applies (Spot Check 1: N/A — see full note above).
 // Fields: w (Mon), partial, prospects, unique, emails, e1s, replies, e1r, bounces, pos, meet
 const weeklyActivity = [
-  {w:"2026-12-21",partial:true, prospects:829,  unique:829, emails:829,  e1s:829, replies:63,  e1r:56,  bounces:0,   pos:0, meet:1},
+  {w:"2026-12-21",partial:true, prospects:1560, unique:1560,emails:1560, e1s:1560,replies:108, e1r:91,  bounces:0,   pos:0, meet:1},
   {w:"2026-12-14",partial:false,prospects:11552,unique:11508,emails:22785,e1s:11552,replies:995, e1r:907, bounces:431, pos:7, meet:4},
   {w:"2026-12-07",partial:false,prospects:13596,unique:13495,emails:26055,e1s:13596,replies:715, e1r:596, bounces:515, pos:23,meet:7},
   {w:"2026-11-30",partial:false,prospects:19738,unique:18999,emails:32701,e1s:19738,replies:1938,e1r:1819,bounces:1095,pos:38,meet:9},
@@ -401,8 +395,8 @@ const weeklyCohort = [];
 // the 4 weeks reconciles EXACTLY to its Weekly Review row on every field (see RECONCILIATION note above).
 const seriesByView = {
   cur: { label: "Current week (partial) — Dec 21 – Dec 27", rows: [
-    {series:"6", sub:"E",r:378,e:378,tr:24,re1:22,sb:0,pos:0,meet:0},
-    {series:"11",sub:"B",r:451,e:451,tr:39,re1:34,sb:0,pos:0,meet:0},
+    {series:"6", sub:"E",r:693,e:693,tr:43,re1:37,sb:0,pos:0,meet:0},
+    {series:"11",sub:"B",r:867,e:867,tr:65,re1:54,sb:0,pos:0,meet:0},
     {series:"13",sub:"H",r:0,  e:0,  tr:0, re1:0, sb:0,pos:0,meet:1},
   ]},
   "1": { label: "Last 1 week — Dec 14 – Dec 20", rows: [
@@ -439,9 +433,9 @@ const seriesByView = {
 
 // Jeff clients weekly (activity) — last 4 complete weeks pulled in one granularity=weekly call
 // (Nov 23 - Dec 20), plus the current partial week (Dec 21-22, granularity=all), client_id=25946,25948,223329.
-// Row 0 (Dec 21-22, partial): 399 prospects / 27 replies / 0 pos / 0 meet, day 2 of the week.
+// Row 0 (Dec 21-22, partial): 833 prospects / 42 replies / 0 pos / 0 meet, day 2 of the week.
 const jeffWeekly = [
-  {w:"2026-12-21",partial:true, prospects:399, emails:399, e1s:399, replies:27, e1r:23, bounces:0,  pos:0,meet:0},
+  {w:"2026-12-21",partial:true, prospects:833, emails:833, e1s:833, replies:42, e1r:36, bounces:0,  pos:0,meet:0},
   {w:"2026-12-14",partial:false,prospects:4385,emails:7870,e1s:4385,replies:266,e1r:238,bounces:170,pos:1,meet:0},
   {w:"2026-12-07",partial:false,prospects:4632,emails:8008,e1s:4632,replies:222,e1r:187,bounces:176,pos:1,meet:0},
   {w:"2026-11-30",partial:false,prospects:5455,emails:9894,e1s:5455,replies:381,e1r:337,bounces:219,pos:3,meet:0},
