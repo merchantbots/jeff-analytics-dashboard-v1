@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeff Analytics Dashboard</title>
+<style>
+:root{
+  --bg:#0f1117; --card:#1a1d27; --card2:#20232f; --border:#2a2e3d;
+  --text:#e6e8ee; --muted:#8b92a8; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+  --accent:#6366f1;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;}
+.wrap{max-width:1500px;margin:0 auto;padding:20px 24px 60px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.topbar h1{font-size:20px;margin:0;font-weight:700;}
+.updated-badge{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:20px;font-size:12px;white-space:nowrap;}
+.banner{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-bottom:24px;}
+@media(max-width:1000px){.banner{grid-template-columns:repeat(2,1fr);}}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;}
+.tile .label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;}
+.tile .value{font-size:34px;font-weight:700;line-height:1.1;margin-bottom:6px;}
+.tile .goal{color:var(--muted);font-size:12px;margin-bottom:10px;}
+.bar-track{height:8px;background:#2a2e3d;border-radius:4px;overflow:hidden;margin-bottom:10px;}
+.bar-fill{height:100%;border-radius:4px;}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.03em;}
+.badge.green{background:rgba(16,185,129,.15);color:var(--green);}
+.badge.amber{background:rgba(245,158,11,.15);color:var(--amber);}
+.badge.red{background:rgba(239,68,68,.15);color:var(--red);}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.tab-btn{background:none;border:none;color:var(--muted);padding:10px 18px;cursor:pointer;font-size:14px;font-weight:600;border-bottom:2px solid transparent;}
+.tab-btn.active{color:var(--text);border-bottom-color:var(--accent);}
+.tabpane{display:none;}
+.tabpane.active{display:block;}
+.section{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:22px;}
+.section h2{font-size:15px;margin:0 0 14px;font-weight:700;}
+.section h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px;}
+.toggle-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.toggle-btn{background:var(--card2);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;}
+.toggle-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.toggle-btn:disabled{opacity:.4;cursor:not-allowed;}
+.mode-label{font-size:11px;color:var(--muted);background:var(--card2);padding:4px 10px;border-radius:12px;border:1px solid var(--border);}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th{text-align:right;padding:8px 10px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap;font-size:11px;text-transform:uppercase;letter-spacing:.02em;}
+th:first-child,td:first-child{text-align:left;}
+td{padding:7px 10px;text-align:right;border-bottom:1px solid #22252f;white-space:nowrap;}
+tr.weekend td{color:#596072;}
+tr.highlight-row td{background:rgba(99,102,241,.08);}
+tr.anomaly td{background:rgba(245,158,11,.10);}
+tr.current-week td{background:rgba(99,102,241,.14);font-weight:600;}
+.inline-bar{display:inline-block;height:14px;background:var(--accent);border-radius:3px;vertical-align:middle;margin-right:6px;}
+.inline-bar-wrap{display:flex;align-items:center;justify-content:flex-end;gap:6px;}
+.stackbar{display:flex;height:16px;width:140px;border-radius:3px;overflow:hidden;background:#2a2e3d;}
+.stackbar .s1{background:#6366f1;}
+.stackbar .s2{background:#818cf8;}
+.stackbar .s3{background:#c7d2fe;}
+.g{color:var(--green);} .a{color:var(--amber);} .r{color:var(--red);}
+.funnel{display:flex;flex-direction:column;align-items:center;gap:0;max-width:520px;margin:0 auto;}
+.fbox{width:100%;border-radius:10px;padding:14px 18px;border:1px solid var(--border);background:var(--card2);margin-bottom:4px;}
+.fbox .ftitle{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;}
+.fbox .frow{display:flex;justify-content:space-between;font-size:13px;}
+.fbox .fval{font-weight:700;font-size:16px;}
+.farrow{font-size:18px;color:var(--muted);margin:2px 0;}
+.flabel-between{font-size:11px;color:var(--muted);text-align:center;margin:4px 0;}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+.legend-chip{display:flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:5px 12px;cursor:pointer;font-size:11px;color:var(--muted);user-select:none;}
+.legend-chip.off{opacity:.35;}
+.legend-dot{width:9px;height:9px;border-radius:50%;}
+.chart-wrap{position:relative;}
+.axis-label{font-size:10px;fill:var(--muted);}
+.tooltip{position:absolute;background:#0a0b10;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:11px;pointer-events:none;opacity:0;transition:opacity .1s;z-index:10;white-space:nowrap;}
+.series-toggle-row{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.scale-note{font-size:10px;color:var(--muted);margin-top:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <h1>Jeff Analytics</h1>
+    <div class="updated-badge" id="updatedBadge"></div>
+  </div>
+
+  <div class="banner" id="goalBanner"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="daily">Daily Trend</button>
+    <button class="tab-btn" data-tab="weekly">Weekly Review</button>
+    <button class="tab-btn" data-tab="jeff">Jeff Clients</button>
+  </div>
+
+  <div class="tabpane active" id="tab-daily">
+    <div class="section">
+      <h2>Daily Summary</h2>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="dailyModeActivity">Activity</button>
+        <button class="toggle-btn" id="dailyModeCohort" disabled title="Cohort MCP queries have been timing out since 2026-12-11">Cohort (unavailable)</button>
+        <span class="mode-label" id="dailyModeLabel">Mode: Activity</span>
+      </div>
+      <div style="overflow-x:auto"><table id="dailyTable"></table></div>
+    </div>
+    <div class="section">
+      <h2>Sequence Step Breakdown</h2>
+      <div style="overflow-x:auto"><table id="seqTable"></table></div>
+    </div>
+  </div>
+
+  <div class="tabpane" id="tab-weekly">
+    <div class="section">
+      <h2>Week-over-Week</h2>
+      <div class="toggle-row">
+        <button class="toggle-btn active" id="wkModeActivity">Activity</button>
+        <button class="toggle-btn" id="wkModeCohort" disabled title="Cohort MCP queries have been timing out since 2026-12-11">Cohort (unavailable)</button>
+        <span class="mode-label" id="wkModeLabel">Mode: Activity</span>
+      </div>
+      <div style="overflow-x:auto"><table id="weeklyTable"></table></div>
+    </div>
+
+    <div class="section">
+      <h2>Trends</h2>
+      <h3>Rate / Metric Trends (amplitude-normalized — relative, hover for true value)</h3>
+      <div class="legend" id="legend1"></div>
+      <div class="chart-wrap"><svg id="chart1" width="100%" height="260" viewBox="0 0 1100 260" preserveAspectRatio="none"></svg><div class="tooltip" id="tip1"></div></div>
+      <h3 style="margin-top:22px">Absolute Counts</h3>
+      <div class="legend" id="legend2"></div>
+      <div class="chart-wrap"><svg id="chart2" width="100%" height="260" viewBox="0 0 1100 260" preserveAspectRatio="none"></svg><div class="tooltip" id="tip2"></div></div>
+      <div class="scale-note" id="scaleNote"></div>
+    </div>
+
+    <div class="section">
+      <h2>Funnel Diagnostic</h2>
+      <div class="funnel" id="funnel"></div>
+    </div>
+
+    <div class="section">
+      <h2>Series Performance</h2>
+      <div class="series-toggle-row" id="seriesToggle"></div>
+      <div style="overflow-x:auto"><table id="seriesTable"></table></div>
+    </div>
+  </div>
+
+  <div class="tabpane" id="tab-jeff">
+    <div class="section">
+      <h2>Combined Jeff Performance (last 4 weeks)</h2>
+      <div style="overflow-x:auto"><table id="jeffTable"></table></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const DATA = {
+  updatedIST: "27 Dec 2026, 12:13 AM IST",
+  banner: {
+    weekly: {meetings:1, pos:0, goalM:30, goalP:100, dayOfWeek:5, weekdaysInWeek:5},
+    monthly: {meetings:18, pos:64, goalM:120, goalP:400, dayElapsed:19, daysInMonth:23}
+  },
+  // 16 days, most recent first (Dec26 -> Dec11)
+  daily: [
+    {d:"2026-12-26",day:"Sat",prospects:0,emails:0,replies:5,e1sent:0,repliesE1:5,pos:0,meetings:0},
+    {d:"2026-12-25",day:"Fri",prospects:0,emails:0,replies:6,e1sent:0,repliesE1:6,pos:0,meetings:0},
+    {d:"2026-12-24",day:"Thu",prospects:0,emails:0,replies:7,e1sent:0,repliesE1:5,pos:0,meetings:0},
+    {d:"2026-12-23",day:"Wed",prospects:0,emails:0,replies:5,e1sent:0,repliesE1:5,pos:0,meetings:0},
+    {d:"2026-12-22",day:"Tue",prospects:0,emails:0,replies:9,e1sent:0,repliesE1:6,pos:0,meetings:0},
+    {d:"2026-12-21",day:"Mon",prospects:1560,emails:1560,replies:107,e1sent:1560,repliesE1:91,pos:0,meetings:1},
+    {d:"2026-12-20",day:"Sun",prospects:0,emails:0,replies:10,e1sent:0,repliesE1:10,pos:0,meetings:0},
+    {d:"2026-12-19",day:"Sat",prospects:0,emails:0,replies:8,e1sent:0,repliesE1:3,pos:0,meetings:0},
+    {d:"2026-12-18",day:"Fri",prospects:2368,emails:4396,replies:156,e1sent:2368,repliesE1:123,pos:0,meetings:3},
+    {d:"2026-12-17",day:"Thu",prospects:2474,emails:4756,replies:251,e1sent:2474,repliesE1:215,pos:0,meetings:0},
+    {d:"2026-12-16",day:"Wed",prospects:2095,emails:4667,replies:126,e1sent:2095,repliesE1:100,pos:5,meetings:0},
+    {d:"2026-12-15",day:"Tue",prospects:2333,emails:4487,replies:182,e1sent:2333,repliesE1:143,pos:0,meetings:1},
+    {d:"2026-12-14",day:"Mon",prospects:2282,emails:4479,replies:345,e1sent:2282,repliesE1:320,pos:2,meetings:0},
+    {d:"2026-12-13",day:"Sun",prospects:0,emails:0,replies:23,e1sent:0,repliesE1:1,pos:0,meetings:0},
+    {d:"2026-12-12",day:"Sat",prospects:0,emails:0,replies:14,e1sent:0,repliesE1:2,pos:0,meetings:0},
+    {d:"2026-12-11",day:"Fri",prospects:2638,emails:5032,replies:111,e1sent:2638,repliesE1:73,pos:3,meetings:0}
+  ],
+  // sequence breakdown, same 16 days most recent first
+  seq: [
+    {d:"2026-12-26",day:"Sat",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-25",day:"Fri",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-24",day:"Thu",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-23",day:"Wed",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-22",day:"Tue",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-21",day:"Mon",e1:1560,e2:0,e3:0,pos:0},
+    {d:"2026-12-20",day:"Sun",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-19",day:"Sat",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-18",day:"Fri",e1:2368,e2:2028,e3:0,pos:0},
+    {d:"2026-12-17",day:"Thu",e1:2474,e2:2282,e3:0,pos:0},
+    {d:"2026-12-16",day:"Wed",e1:2095,e2:2568,e3:0,pos:5},
+    {d:"2026-12-15",day:"Tue",e1:2333,e2:2153,e3:0,pos:0},
+    {d:"2026-12-14",day:"Mon",e1:2282,e2:2195,e3:0,pos:2},
+    {d:"2026-12-13",day:"Sun",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-12",day:"Sat",e1:0,e2:0,e3:0,pos:0},
+    {d:"2026-12-11",day:"Fri",e1:2638,e2:2392,e3:0,pos:3}
+  ],
+  // weekly table, most recent first (11 rows). Dec 21-27 built on a Saturday with
+  // all 5 Mon-Fri sending days elapsed -> treated as complete per the Saturday rule.
+  weekly: [
+    {label:"Dec 21–27",partial:false, prospects:1560,unique:1560,emails:1560,bounces:0,replies:124,e1sent:1560,repliesE1:105,pos:0,meetings:1},
+    {label:"Dec 14–20",partial:false,prospects:11552,unique:11508,emails:22785,bounces:431,replies:995,e1sent:11552,repliesE1:907,pos:7,meetings:4},
+    {label:"Dec 7–13",partial:false,prospects:13596,unique:13495,emails:26055,bounces:515,replies:715,e1sent:13596,repliesE1:596,pos:23,meetings:7},
+    {label:"Nov 30–Dec 6",partial:false,prospects:19738,unique:18999,emails:32701,bounces:1095,replies:1938,e1sent:19738,repliesE1:1819,pos:38,meetings:9},
+    {label:"Nov 23–29",partial:false,prospects:25122,unique:22834,emails:45593,bounces:973,replies:729,e1sent:25122,repliesE1:602,pos:19,meetings:3},
+    {label:"Nov 16–22",partial:false,prospects:29925,unique:25479,emails:57164,bounces:1468,replies:590,e1sent:29925,repliesE1:465,pos:28,meetings:9},
+    {label:"Nov 9–15",partial:false,prospects:29747,unique:25752,emails:57969,bounces:966,replies:575,e1sent:29747,repliesE1:437,pos:30,meetings:10},
+    {label:"Nov 2–8",partial:false,prospects:27123,unique:24223,emails:50191,bounces:1007,replies:558,e1sent:27123,repliesE1:426,pos:32,meetings:14},
+    {label:"Oct 26–Nov 1",partial:false,prospects:30752,unique:29244,emails:59390,bounces:1221,replies:1007,e1sent:30752,repliesE1:797,pos:77,meetings:18},
+    {label:"Oct 19–25",partial:false,prospects:30359,unique:26331,emails:55375,bounces:917,replies:822,e1sent:30359,repliesE1:665,pos:40,meetings:12},
+    {label:"Oct 12–18",partial:false,prospects:24001,unique:23985,emails:50382,bounces:1010,replies:1068,e1sent:24001,repliesE1:800,pos:31,meetings:4}
+  ],
+  series: {
+    current: [
+      {s:"11",sub:"B",prospects:867,emails:867,e1sent:867,replies:73,repliesE1:60,bounces:0,pos:0,meetings:0},
+      {s:"6",sub:"E",prospects:693,emails:693,e1sent:693,replies:51,repliesE1:45,bounces:0,pos:0,meetings:0},
+      {s:"13",sub:"H",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:1}
+    ],
+    last1: [
+      {s:"11",sub:"B",prospects:6253,emails:11919,e1sent:6253,replies:718,repliesE1:671,bounces:208,pos:4,meetings:0},
+      {s:"6",sub:"E",prospects:5299,emails:10866,e1sent:5299,replies:277,repliesE1:236,bounces:223,pos:1,meetings:2},
+      {s:"13",sub:"H",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
+      {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
+    ],
+    last2: [
+      {s:"11",sub:"B",prospects:13168,emails:25325,e1sent:13168,replies:1153,repliesE1:1051,bounces:433,pos:10,meetings:0},
+      {s:"6",sub:"E",prospects:11928,emails:23459,e1sent:11928,replies:555,repliesE1:451,bounces:503,pos:16,meetings:7},
+      {s:"13",sub:"H",prospects:52,emails:54,e1sent:52,replies:2,repliesE1:1,bounces:10,pos:2,meetings:2},
+      {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
+      {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
+      {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
+    ],
+    last3: [
+      {s:"11",sub:"B",prospects:22120,emails:41367,e1sent:22120,replies:1853,repliesE1:1699,bounces:730,pos:15,meetings:1},
+      {s:"6",sub:"E",prospects:20540,emails:37921,e1sent:20540,replies:1745,repliesE1:1574,bounces:882,pos:32,meetings:10},
+      {s:"13",sub:"H",prospects:2226,emails:2251,e1sent:2226,replies:50,repliesE1:49,bounces:429,pos:19,meetings:7},
+      {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
+      {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
+      {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
+    ],
+    last4: [
+      {s:"11",sub:"B",prospects:34522,emails:65160,e1sent:34522,replies:2056,repliesE1:1846,bounces:1254,pos:22,meetings:2},
+      {s:"6",sub:"E",prospects:33260,emails:59721,e1sent:33260,replies:2271,repliesE1:2029,bounces:1331,pos:44,meetings:12},
+      {s:"13",sub:"H",prospects:2226,emails:2251,e1sent:2226,replies:50,repliesE1:49,bounces:429,pos:19,meetings:7},
+      {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
+      {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
+      {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
+    ]
+  },
+  jeff: [
+    {label:"Dec 21–27",partial:false,prospects:833,emails:833,e1sent:833,replies:54,repliesE1:45,bounces:0,pos:0,meetings:0},
+    {label:"Dec 14–20",partial:false,prospects:4385,emails:7870,e1sent:4385,replies:266,repliesE1:238,bounces:170,pos:1,meetings:0},
+    {label:"Dec 7–13",partial:false,prospects:4632,emails:8008,e1sent:4632,replies:222,repliesE1:187,bounces:176,pos:1,meetings:0},
+    {label:"Nov 30–Dec 6",partial:false,prospects:5455,emails:9894,e1sent:5455,replies:381,repliesE1:337,bounces:219,pos:3,meetings:0},
+    {label:"Nov 23–29",partial:false,prospects:5471,emails:9896,e1sent:5471,replies:198,repliesE1:146,bounces:251,pos:1,meetings:0}
+  ]
+};
+
+const fmt = n => n.toLocaleString('en-US');
+const pct = (n,d,dp=2) => d>0 ? (100*n/d).toFixed(dp)+'%' : '—';
+const safeDiv = (n,d) => d>0 ? n/d : null;
+
+document.getElementById('updatedBadge').textContent = 'Updated ' + DATA.updatedIST;
+
+// ---------- Goal Banner ----------
+function paceWeekly(count, goal, dayOfWeek, weekdays){
+  const expected = goal * (dayOfWeek/weekdays);
+  if (expected<=0) return count>0 ? {c:'green',t:'AHEAD'} : {c:'amber',t:'ON PACE'};
+  const ratio = count/expected;
+  if (ratio>=1.10) return {c:'green',t:'AHEAD'};
+  if (ratio>=0.95) return {c:'green',t:'ON PACE'};
+  if (ratio>=0.80) return {c:'amber',t:'BEHIND'};
+  return {c:'red',t:'BEHIND'};
+}
+function paceMonthly(count, goal, dayElapsed, daysInMonth){
+  const ratio = (count/goal) / (dayElapsed/daysInMonth);
+  if (ratio>=1.10) return {c:'green',t:'AHEAD'};
+  if (ratio>=0.95) return {c:'green',t:'ON PACE'};
+  if (ratio>=0.80) return {c:'amber',t:'BEHIND'};
+  return {c:'red',t:'BEHIND'};
+}
+function tile(label, count, goal, goalLabel, pace){
+  const pctOfGoal = Math.min(100, Math.round(100*count/goal));
+  const color = pace.c==='green'?'var(--green)':pace.c==='amber'?'var(--amber)':'var(--red)';
+  return `<div class="tile">
+    <div class="label">${label}</div>
+    <div class="value">${fmt(count)}</div>
+    <div class="goal">${goalLabel}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${pctOfGoal}%;background:${color}"></div></div>
+    <span class="badge ${pace.c}">${Math.round(100*count/goal)}% · ${pace.t}</span>
+  </div>`;
+}
+(function renderBanner(){
+  const b = DATA.banner;
+  const wM = paceWeekly(b.weekly.meetings, b.weekly.goalM, b.weekly.dayOfWeek, b.weekly.weekdaysInWeek);
+  const wP = paceWeekly(b.weekly.pos, b.weekly.goalP, b.weekly.dayOfWeek, b.weekly.weekdaysInWeek);
+  const mM = paceMonthly(b.monthly.meetings, b.monthly.goalM, b.monthly.dayElapsed, b.monthly.daysInMonth);
+  const mP = paceMonthly(b.monthly.pos, b.monthly.goalP, b.monthly.dayElapsed, b.monthly.daysInMonth);
+  document.getElementById('goalBanner').innerHTML =
+    tile('Meetings This Week', b.weekly.meetings, b.weekly.goalM, `of ${b.weekly.goalM} goal`, wM) +
+    tile('Pos. Replies This Week', b.weekly.pos, b.weekly.goalP, `of ${b.weekly.goalP} goal`, wP) +
+    tile('Meetings This Month', b.monthly.meetings, b.monthly.goalM, `of ${b.monthly.goalM} goal · day ${b.monthly.dayElapsed}/${b.monthly.daysInMonth}`, mM) +
+    tile('Pos. Replies This Month', b.monthly.pos, b.monthly.goalP, `of ${b.monthly.goalP} goal · day ${b.monthly.dayElapsed}/${b.monthly.daysInMonth}`, mP);
+})();
+
+// ---------- Tabs ----------
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tabpane').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ---------- Daily Summary Table ----------
+(function renderDaily(){
+  const maxPos = Math.max(...DATA.daily.map(r=>r.pos), 1);
+  const posVals = DATA.daily.map(r=>r.pos).slice().sort((a,b)=>a-b);
+  const mid = posVals.length/2;
+  const median = posVals.length%2 ? posVals[Math.floor(mid)] : (posVals[mid-1]+posVals[mid])/2;
+  const threshold = 2*median;
+  let html = `<tr><th>Date</th><th>Day</th><th>Prospects</th><th>Emails Sent</th><th>Replies</th><th>Positive Replies</th><th>Meetings</th><th>Reply Rate</th><th>Email 1 Reply Rate</th><th>Pos. Reply Rate</th></tr>`;
+  DATA.daily.forEach((r,i)=>{
+    const isWeekend = r.day==='Sat'||r.day==='Sun';
+    const isYesterday = i===0;
+    const isAnomaly = r.pos>threshold;
+    let cls=[];
+    if(isWeekend) cls.push('weekend');
+    if(isYesterday) cls.push('current-week');
+    if(isAnomaly) cls.push('anomaly');
+    const barW = Math.round(100*r.pos/maxPos);
+    html += `<tr class="${cls.join(' ')}">
+      <td>${r.d.slice(5)}</td><td>${r.day}</td><td>${fmt(r.prospects)}</td><td>${fmt(r.emails)}</td>
+      <td>${fmt(r.replies)}</td>
+      <td><div class="inline-bar-wrap"><div class="inline-bar" style="width:${Math.max(barW,r.pos>0?4:0)}px"></div>${fmt(r.pos)}</div></td>
+      <td>${fmt(r.meetings)}</td>
+      <td>${pct(r.replies,r.prospects)}</td>
+      <td>${pct(r.repliesE1,r.e1sent)}</td>
+      <td>${pct(r.pos,r.prospects)}</td>
+    </tr>`;
+  });
+  document.getElementById('dailyTable').innerHTML = html;
+})();
+
+// ---------- Sequence Step Breakdown ----------
+(function renderSeq(){
+  let html = `<tr><th>Date</th><th>Day</th><th>Email 1 Sent</th><th>Email 2 Sent</th><th>Email 3 Sent</th><th>Mix (1 / 2 / 3)</th><th>Positive Replies</th></tr>`;
+  DATA.seq.forEach(r=>{
+    const total = r.e1+r.e2+r.e3;
+    const isWeekend = r.day==='Sat'||r.day==='Sun';
+    const p1 = total>0?Math.round(100*r.e1/total):0;
+    const p2 = total>0?Math.round(100*r.e2/total):0;
+    const p3 = total>0?100-p1-p2:0;
+    const label = total>0 ? `${p1}% / ${p2}% / ${p3}%` : '—';
+    html += `<tr class="${isWeekend?'weekend':''}">
+      <td>${r.d.slice(5)}</td><td>${r.day}</td><td>${fmt(r.e1)}</td><td>${fmt(r.e2)}</td><td>${fmt(r.e3)}</td>
+      <td><div class="inline-bar-wrap"><div class="stackbar"><div class="s1" style="width:${p1}%"></div><div class="s2" style="width:${p2}%"></div><div class="s3" style="width:${p3}%"></div></div>${label}</div></td>
+      <td>${fmt(r.pos)}</td>
+    </tr>`;
+  });
+  document.getElementById('seqTable').innerHTML = html;
+})();
+
+// ---------- Weekly Table ----------
+function renderWeeklyTable(){
+  let html = `<tr><th>Week</th><th>Prospects</th><th>Unique Prospects</th><th>Emails</th><th>Bounce Rate</th><th>Replies</th><th>Reply Rate</th><th>Email 1 Reply Rate</th><th>Positive Replies</th><th>Pos. Reply Rate</th><th>Pos. Reply Rate (unique)</th><th>Reply&rarr;Pos. Rate</th><th>Meetings</th><th>Booking Rate</th><th>Pos. Reply to Booking Rate</th></tr>`;
+  DATA.weekly.forEach(r=>{
+    const cls = r.partial ? 'current-week' : '';
+    const label = r.label + (r.partial?' (partial)':'');
+    const posToBooking = r.pos>0 ? pct(r.meetings,r.pos) : '—';
+    html += `<tr class="${cls}">
+      <td>${label}</td><td>${fmt(r.prospects)}</td><td>${fmt(r.unique)}</td><td>${fmt(r.emails)}</td>
+      <td>${pct(r.bounces,r.prospects)}</td><td>${fmt(r.replies)}</td><td>${pct(r.replies,r.prospects)}</td>
+      <td>${pct(r.repliesE1,r.e1sent)}</td><td>${fmt(r.pos)}</td><td>${pct(r.pos,r.prospects)}</td>
+      <td>${pct(r.pos,r.unique)}</td><td>${pct(r.pos,r.replies)}</td><td>${fmt(r.meetings)}</td>
+      <td>${pct(r.meetings,r.prospects)}</td><td>${posToBooking}</td>
+    </tr>`;
+  });
+  document.getElementById('weeklyTable').innerHTML = html;
+}
+renderWeeklyTable();
+
+// ---------- Trends charts ----------
+const trendWeeks = DATA.weekly.slice().reverse(); // oldest -> newest
+const trendLabels = trendWeeks.map(w=>w.label + (w.partial?' (partial)':''));
+const seriesDefs1 = [
+  {key:'prospects', name:'Prospects Reached', color:'#6366f1', dp:0, isPct:false, get:w=>w.prospects},
+  {key:'replyRate', name:'Reply Rate', color:'#10b981', dp:2, isPct:true, get:w=>100*safeDiv(w.replies,w.prospects)},
+  {key:'bounceRate', name:'SMTP Bounce Rate', color:'#ef4444', dp:2, isPct:true, get:w=>100*safeDiv(w.bounces,w.prospects)},
+  {key:'posRate', name:'Pos. Reply Rate', color:'#f59e0b', dp:3, isPct:true, get:w=>100*safeDiv(w.pos,w.prospects)},
+  {key:'bookingRate', name:'Booking Rate', color:'#818cf8', dp:3, isPct:true, get:w=>100*safeDiv(w.meetings,w.prospects)}
+];
+const seriesState1 = {}; seriesDefs1.forEach(s=>seriesState1[s.key]=true);
+
+function normalize(vals){
+  const valid = vals.filter(v=>v!==null && !isNaN(v));
+  const min = Math.min(...valid), max = Math.max(...valid);
+  const range = max-min || 1;
+  return vals.map(v=> v===null||isNaN(v) ? null : (v-min)/range);
+}
+
+function renderChart1(){
+  const svg = document.getElementById('chart1');
+  const tip = document.getElementById('tip1');
+  const W=1100,H=260,padL=20,padR=20,padT=20,padB=30;
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const n = trendWeeks.length;
+  const xStep = plotW/(n-1);
+  let svgContent = `<text class="axis-label" x="${padL}" y="14">relative — hover for true value</text>`;
+  seriesDefs1.forEach(s=>{
+    if(!seriesState1[s.key]) return;
+    const rawVals = trendWeeks.map(w=>s.get(w));
+    const norm = normalize(rawVals);
+    let pathPts = [];
+    norm.forEach((v,i)=>{
+      if(v===null) return;
+      const x = padL + i*xStep;
+      const y = padT + plotH - v*plotH;
+      pathPts.push([x,y,i,rawVals[i]]);
+    });
+    const pathD = pathPts.map((p,i)=> (i===0?'M':'L')+p[0]+','+p[1]).join(' ');
+    svgContent += `<path d="${pathD}" fill="none" stroke="${s.color}" stroke-width="2.5" data-key="${s.key}"/>`;
+    pathPts.forEach(p=>{
+      const val = p[3];
+      const dispVal = s.isPct ? val.toFixed(s.dp)+'%' : fmt(Math.round(val));
+      svgContent += `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${s.color}" data-tip="${s.name}: ${dispVal} (${trendLabels[p[2]]})" style="cursor:pointer"/>`;
+    });
+  });
+  svg.innerHTML = svgContent;
+  svg.querySelectorAll('circle').forEach(c=>{
+    c.addEventListener('mousemove', e=>{
+      tip.style.opacity=1; tip.textContent = c.dataset.tip;
+      tip.style.left = (e.offsetX+10)+'px'; tip.style.top=(e.offsetY-10)+'px';
+    });
+    c.addEventListener('mouseleave', ()=>{ tip.style.opacity=0; });
+  });
+  renderLegend1();
+}
+function renderLegend1(){
+  const el = document.getElementById('legend1');
+  el.innerHTML='';
+  seriesDefs1.forEach(s=>{
+    const rawVals = trendWeeks.map(w=>s.get(w)).filter(v=>v!==null && !isNaN(v));
+    const min = Math.min(...rawVals), max = Math.max(...rawVals);
+    const rangeTxt = s.isPct ? `${min.toFixed(s.dp)}%–${max.toFixed(s.dp)}%` : `${fmt(Math.round(min))}–${fmt(Math.round(max))}`;
+    const chip = document.createElement('div');
+    chip.className = 'legend-chip' + (seriesState1[s.key]?'':' off');
+    chip.innerHTML = `<span class="legend-dot" style="background:${s.color}"></span>${s.name} <span style="color:var(--muted)">${rangeTxt}</span>`;
+    chip.addEventListener('click', ()=>{ seriesState1[s.key]=!seriesState1[s.key]; renderChart1(); });
+    el.appendChild(chip);
+  });
+}
+
+const seriesDefs2 = [
+  {key:'prospects', name:'Prospects Reached', color:'#6366f1', get:w=>w.prospects},
+  {key:'replies', name:'Replies', color:'#10b981', get:w=>w.replies},
+  {key:'bounces', name:'Bounces', color:'#ef4444', get:w=>w.bounces},
+  {key:'pos', name:'CRM Positive Replies', color:'#f59e0b', get:w=>w.pos},
+  {key:'meetings', name:'Meetings Booked', color:'#818cf8', get:w=>w.meetings}
+];
+const seriesState2 = {}; seriesDefs2.forEach(s=>seriesState2[s.key]=true);
+
+function renderChart2(){
+  const svg = document.getElementById('chart2');
+  const tip = document.getElementById('tip2');
+  const W=1100,H=260,padL=50,padR=20,padT=20,padB=30;
+  const plotW = W-padL-padR, plotH = H-padT-padB;
+  const n = trendWeeks.length;
+  const visible = seriesDefs2.filter(s=>seriesState2[s.key]);
+  let allVals = [];
+  visible.forEach(s=> trendWeeks.forEach(w=>allVals.push(s.get(w))) );
+  const maxVal = Math.max(...allVals, 1);
+  const minPositive = Math.min(...allVals.filter(v=>v>0), 1);
+  const useLog = (maxVal / Math.max(minPositive,1)) > 100;
+  document.getElementById('scaleNote').textContent = useLog ? 'Log scale (visible series span >2 orders of magnitude)' : 'Linear scale';
+  function yFor(v){
+    if(useLog){
+      const lv = Math.log10(Math.max(v,1));
+      const lmax = Math.log10(Math.max(maxVal,1));
+      return padT + plotH - (lv/lmax)*plotH;
+    }
+    return padT + plotH - (v/maxVal)*plotH;
+  }
+  const groupW = plotW/n;
+  const barW = groupW/(visible.length+1);
+  let svgContent='';
+  // y axis ticks
+  for(let t=0;t<=4;t++){
+    const val = useLog ? Math.pow(10, (t/4)*Math.log10(Math.max(maxVal,1))) : (t/4)*maxVal;
+    const y = padT+plotH-(t/4)*plotH;
+    svgContent += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#2a2e3d" stroke-width="1"/>`;
+    svgContent += `<text class="axis-label" x="4" y="${y+3}">${fmt(Math.round(val))}</text>`;
+  }
+  trendWeeks.forEach((w,i)=>{
+    visible.forEach((s,j)=>{
+      const v = s.get(w);
+      const x = padL + i*groupW + j*barW + barW*0.15;
+      const y = yFor(v);
+      const h = (padT+plotH) - y;
+      svgContent += `<rect x="${x}" y="${y}" width="${barW*0.7}" height="${Math.max(h,0)}" fill="${s.color}" data-tip="${s.name}: ${fmt(v)} (${trendLabels[i]})"/>`;
+    });
+  });
+  svg.innerHTML = svgContent;
+  svg.querySelectorAll('rect[data-tip]').forEach(r=>{
+    r.addEventListener('mousemove', e=>{
+      tip.style.opacity=1; tip.textContent = r.dataset.tip;
+      tip.style.left = (e.offsetX+10)+'px'; tip.style.top=(e.offsetY-10)+'px';
+    });
+    r.addEventListener('mouseleave', ()=>{ tip.style.opacity=0; });
+  });
+  renderLegend2();
+}
+function renderLegend2(){
+  const el = document.getElementById('legend2');
+  el.innerHTML='';
+  seriesDefs2.forEach(s=>{
+    const chip = document.createElement('div');
+    chip.className = 'legend-chip' + (seriesState2[s.key]?'':' off');
+    chip.innerHTML = `<span class="legend-dot" style="background:${s.color}"></span>${s.name}`;
+    chip.addEventListener('click', ()=>{ seriesState2[s.key]=!seriesState2[s.key]; renderChart2(); });
+    el.appendChild(chip);
+  });
+}
+renderChart1();
+renderChart2();
+
+// ---------- Funnel Diagnostic ----------
+(function renderFunnel(){
+  const thisWeek = DATA.weekly[0]; // current partial, topmost
+  const avgWeeks = DATA.weekly.slice(1,7); // 6 most recent complete weeks
+  const sum = k => avgWeeks.reduce((a,w)=>a+w[k],0);
+  const avgProspects = sum('prospects')/6;
+  const avgReplyRate = sum('replies')/sum('prospects');
+  const avgPosRate = sum('pos')/sum('prospects');
+  const avgBookingRate = sum('meetings')/sum('prospects');
+  const thisReplyRate = safeDiv(thisWeek.replies, thisWeek.prospects);
+  const thisPosRate = safeDiv(thisWeek.pos, thisWeek.prospects);
+  const thisBookingRate = safeDiv(thisWeek.meetings, thisWeek.prospects);
+
+  function status(thisVal, avgVal){
+    if (thisVal===null) return 'red';
+    if (thisVal >= avgVal) return 'green';
+    const pctBelow = (avgVal-thisVal)/avgVal;
+    if (pctBelow <= 0.30) return 'amber';
+    return 'red';
+  }
+  function box(title, thisLabel, avgLabel, statusColor){
+    return `<div class="fbox">
+      <div class="ftitle">${title}</div>
+      <div class="frow"><span>This week</span><span class="fval ${statusColor==='green'?'g':statusColor==='amber'?'a':'r'}">${thisLabel}</span></div>
+      <div class="frow"><span>6-week avg</span><span>${avgLabel}</span></div>
+    </div><div class="farrow">↓</div>`;
+  }
+  let html = box('1. Prospects Reached', fmt(thisWeek.prospects), fmt(Math.round(avgProspects)), status(thisWeek.prospects, avgProspects));
+  html += box('2. Emails Delivered — Reply Rate', (thisReplyRate*100).toFixed(2)+'%', (avgReplyRate*100).toFixed(2)+'%', status(thisReplyRate, avgReplyRate));
+  html += box('3. Positive Replies — Pos. Reply Rate', thisPosRate!==null?(thisPosRate*100).toFixed(3)+'%':'—', (avgPosRate*100).toFixed(3)+'%', status(thisPosRate, avgPosRate));
+  html += `<div class="flabel-between">Pos. Reply → Booking — this week: ${thisWeek.pos>0?pct(thisWeek.meetings,thisWeek.pos):'—'} · 6-wk avg: ${pct(sum('meetings'),sum('pos'))}</div>`;
+  html += `<div class="farrow">↓</div>`;
+  html += box('4. Meetings Booked — Booking Rate', (thisBookingRate*100).toFixed(3)+'%', (avgBookingRate*100).toFixed(3)+'%', status(thisBookingRate, avgBookingRate));
+  document.getElementById('funnel').innerHTML = html;
+})();
+
+// ---------- Series Performance ----------
+const seriesWindows = [
+  {key:'current', label:'Current week'},
+  {key:'last1', label:'Last 1 week'},
+  {key:'last2', label:'Last 2 weeks'},
+  {key:'last3', label:'Last 3 weeks'},
+  {key:'last4', label:'Last 4 weeks'}
+];
+let activeSeriesWindow = 'current';
+function renderSeriesToggle(){
+  const el = document.getElementById('seriesToggle');
+  el.innerHTML='';
+  seriesWindows.forEach(w=>{
+    const btn = document.createElement('button');
+    btn.className = 'toggle-btn' + (activeSeriesWindow===w.key?' active':'');
+    btn.textContent = w.label;
+    btn.addEventListener('click', ()=>{ activeSeriesWindow=w.key; renderSeriesToggle(); renderSeriesTable(); });
+    el.appendChild(btn);
+  });
+}
+function renderSeriesTable(){
+  const rows = DATA.series[activeSeriesWindow].slice().sort((a,b)=> safeDiv(b.meetings,b.prospects||1) - safeDiv(a.meetings,a.prospects||1));
+  let html = `<tr><th>Series · Sub-series</th><th>Prospects</th><th>Emails</th><th>Bounce Rate</th><th>Replies</th><th>Reply Rate</th><th>Email 1 Reply Rate</th><th>Positive Replies</th><th>Pos. Reply Rate</th><th>Reply&rarr;Pos. Rate</th><th>Meetings</th><th>Booking Rate</th><th>Pos. Reply to Booking Rate</th></tr>`;
+  rows.forEach(r=>{
+    const label = r.sub ? `${r.s}${r.sub}` : r.s;
+    const posToBooking = r.pos>0 ? pct(r.meetings,r.pos) : '—';
+    html += `<tr>
+      <td>${label}</td><td>${fmt(r.prospects)}</td><td>${fmt(r.emails)}</td>
+      <td>${pct(r.bounces,r.prospects)}</td><td>${fmt(r.replies)}</td><td>${pct(r.replies,r.prospects)}</td>
+      <td>${pct(r.repliesE1,r.e1sent)}</td><td>${fmt(r.pos)}</td><td>${pct(r.pos,r.prospects)}</td>
+      <td>${pct(r.pos,r.replies)}</td><td>${fmt(r.meetings)}</td><td>${pct(r.meetings,r.prospects)}</td><td>${posToBooking}</td>
+    </tr>`;
+  });
+  document.getElementById('seriesTable').innerHTML = html;
+}
+renderSeriesToggle();
+renderSeriesTable();
+
+// ---------- Jeff Clients ----------
+(function renderJeff(){
+  let html = `<tr><th>Week</th><th>Prospects</th><th>Emails</th><th>Bounce Rate</th><th>Replies</th><th>Reply Rate</th><th>Email 1 Reply Rate</th><th>Positive Replies</th><th>Pos. Reply Rate</th><th>Reply&rarr;Pos. Rate</th><th>Meetings</th><th>Booking Rate</th><th>Pos. Reply to Booking Rate</th></tr>`;
+  DATA.jeff.forEach(r=>{
+    const cls = r.partial ? 'current-week' : '';
+    const label = r.label + (r.partial?' (partial)':'');
+    const posToBooking = r.pos>0 ? pct(r.meetings,r.pos) : '—';
+    html += `<tr class="${cls}">
+      <td>${label}</td><td>${fmt(r.prospects)}</td><td>${fmt(r.emails)}</td>
+      <td>${pct(r.bounces,r.prospects)}</td><td>${fmt(r.replies)}</td><td>${pct(r.replies,r.prospects)}</td>
+      <td>${pct(r.repliesE1,r.e1sent)}</td><td>${fmt(r.pos)}</td><td>${pct(r.pos,r.prospects)}</td>
+      <td>${pct(r.pos,r.replies)}</td><td>${fmt(r.meetings)}</td><td>${pct(r.meetings,r.prospects)}</td><td>${posToBooking}</td>
+    </tr>`;
+  });
+  document.getElementById('jeffTable').innerHTML = html;
+})();
+</script>
+</body>
+</html>
