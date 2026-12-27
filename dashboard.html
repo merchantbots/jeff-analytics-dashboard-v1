@@ -150,13 +150,14 @@ tr.current-week td{background:rgba(99,102,241,.14);font-weight:600;}
 
 <script>
 const DATA = {
-  updatedIST: "27 Dec 2026, 6:12 PM IST",
+  updatedIST: "28 Dec 2026, 12:02 AM IST",
   banner: {
-    weekly: {meetings:1, pos:0, goalM:30, goalP:100, dayOfWeek:5, weekdaysInWeek:5},
-    monthly: {meetings:18, pos:64, goalM:120, goalP:400, dayElapsed:19, daysInMonth:23}
+    weekly: {meetings:0, pos:0, goalM:30, goalP:100, dayOfWeek:1, weekdaysInWeek:5},
+    monthly: {meetings:18, pos:64, goalM:120, goalP:400, dayElapsed:20, daysInMonth:23}
   },
-  // 16 days, most recent first (Dec26 -> Dec11)
+  // 16 days, most recent first (Dec27 -> Dec12)
   daily: [
+    {d:"2026-12-27",day:"Sun",prospects:0,emails:0,replies:3,e1sent:0,repliesE1:2,pos:0,meetings:0},
     {d:"2026-12-26",day:"Sat",prospects:0,emails:0,replies:5,e1sent:0,repliesE1:5,pos:0,meetings:0},
     {d:"2026-12-25",day:"Fri",prospects:0,emails:0,replies:6,e1sent:0,repliesE1:6,pos:0,meetings:0},
     {d:"2026-12-24",day:"Thu",prospects:0,emails:0,replies:7,e1sent:0,repliesE1:5,pos:0,meetings:0},
@@ -171,11 +172,11 @@ const DATA = {
     {d:"2026-12-15",day:"Tue",prospects:2333,emails:4487,replies:182,e1sent:2333,repliesE1:143,pos:0,meetings:1},
     {d:"2026-12-14",day:"Mon",prospects:2282,emails:4479,replies:345,e1sent:2282,repliesE1:320,pos:2,meetings:0},
     {d:"2026-12-13",day:"Sun",prospects:0,emails:0,replies:23,e1sent:0,repliesE1:1,pos:0,meetings:0},
-    {d:"2026-12-12",day:"Sat",prospects:0,emails:0,replies:14,e1sent:0,repliesE1:2,pos:0,meetings:0},
-    {d:"2026-12-11",day:"Fri",prospects:2638,emails:5032,replies:111,e1sent:2638,repliesE1:73,pos:3,meetings:0}
+    {d:"2026-12-12",day:"Sat",prospects:0,emails:0,replies:14,e1sent:0,repliesE1:2,pos:0,meetings:0}
   ],
   // sequence breakdown, same 16 days most recent first
   seq: [
+    {d:"2026-12-27",day:"Sun",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-26",day:"Sat",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-25",day:"Fri",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-24",day:"Thu",e1:0,e2:0,e3:0,pos:0},
@@ -190,13 +191,13 @@ const DATA = {
     {d:"2026-12-15",day:"Tue",e1:2333,e2:2153,e3:0,pos:0},
     {d:"2026-12-14",day:"Mon",e1:2282,e2:2195,e3:0,pos:2},
     {d:"2026-12-13",day:"Sun",e1:0,e2:0,e3:0,pos:0},
-    {d:"2026-12-12",day:"Sat",e1:0,e2:0,e3:0,pos:0},
-    {d:"2026-12-11",day:"Fri",e1:2638,e2:2392,e3:0,pos:3}
+    {d:"2026-12-12",day:"Sat",e1:0,e2:0,e3:0,pos:0}
   ],
-  // weekly table, most recent first (11 rows). Built Sunday -> Saturday rule does not
-  // apply; Dec 21-27 is the current (partial) week even though all 5 weekdays have sent.
+  // weekly table, most recent first (11 rows). Today (Mon Dec 28) starts a fresh week,
+  // so Dec 21-27 is now a complete week and Dec 28-Jan 3 is the current (partial) week.
   weekly: [
-    {label:"Dec 21–27",partial:true, prospects:1560,unique:1560,emails:1560,bounces:0,replies:124,e1sent:1560,repliesE1:105,pos:0,meetings:1},
+    {label:"Dec 28–Jan 3",partial:true, prospects:0,unique:0,emails:0,bounces:0,replies:0,e1sent:0,repliesE1:0,pos:0,meetings:0},
+    {label:"Dec 21–27",partial:false,prospects:1560,unique:1560,emails:1560,bounces:0,replies:125,e1sent:1560,repliesE1:105,pos:0,meetings:1},
     {label:"Dec 14–20",partial:false,prospects:11552,unique:11508,emails:22785,bounces:431,replies:995,e1sent:11552,repliesE1:907,pos:7,meetings:4},
     {label:"Dec 7–13",partial:false,prospects:13596,unique:13495,emails:26055,bounces:515,replies:715,e1sent:13596,repliesE1:596,pos:23,meetings:7},
     {label:"Nov 30–Dec 6",partial:false,prospects:19738,unique:18999,emails:32701,bounces:1095,replies:1938,e1sent:19738,repliesE1:1819,pos:38,meetings:9},
@@ -205,52 +206,44 @@ const DATA = {
     {label:"Nov 9–15",partial:false,prospects:29747,unique:25752,emails:57969,bounces:966,replies:575,e1sent:29747,repliesE1:437,pos:30,meetings:10},
     {label:"Nov 2–8",partial:false,prospects:27123,unique:24223,emails:50191,bounces:1007,replies:558,e1sent:27123,repliesE1:426,pos:32,meetings:14},
     {label:"Oct 26–Nov 1",partial:false,prospects:30752,unique:29244,emails:59390,bounces:1221,replies:1007,e1sent:30752,repliesE1:797,pos:77,meetings:18},
-    {label:"Oct 19–25",partial:false,prospects:30359,unique:26331,emails:55375,bounces:917,replies:822,e1sent:30359,repliesE1:665,pos:40,meetings:12},
-    {label:"Oct 12–18",partial:false,prospects:24001,unique:23985,emails:50382,bounces:1010,replies:1068,e1sent:24001,repliesE1:800,pos:31,meetings:4}
+    {label:"Oct 19–25",partial:false,prospects:30359,unique:26331,emails:55375,bounces:917,replies:822,e1sent:30359,repliesE1:665,pos:40,meetings:12}
   ],
   series: {
-    current: [
-      {s:"11",sub:"B",prospects:867,emails:867,e1sent:867,replies:73,repliesE1:60,bounces:0,pos:0,meetings:0},
+    current: [],
+    last1: [
+      {s:"11",sub:"B",prospects:867,emails:867,e1sent:867,replies:74,repliesE1:60,bounces:0,pos:0,meetings:0},
       {s:"6",sub:"E",prospects:693,emails:693,e1sent:693,replies:51,repliesE1:45,bounces:0,pos:0,meetings:0},
       {s:"13",sub:"H",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:1}
     ],
-    last1: [
-      {s:"11",sub:"B",prospects:6253,emails:11919,e1sent:6253,replies:718,repliesE1:671,bounces:208,pos:4,meetings:0},
-      {s:"6",sub:"E",prospects:5299,emails:10866,e1sent:5299,replies:277,repliesE1:236,bounces:223,pos:1,meetings:2},
-      {s:"13",sub:"H",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
+    last2: [
+      {s:"11",sub:"B",prospects:7120,emails:12786,e1sent:7120,replies:786,repliesE1:727,bounces:208,pos:4,meetings:0},
+      {s:"6",sub:"E",prospects:5992,emails:11559,e1sent:5992,replies:322,repliesE1:279,bounces:223,pos:1,meetings:2},
+      {s:"13",sub:"H",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:2},
       {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
     ],
-    last2: [
-      {s:"11",sub:"B",prospects:13168,emails:25325,e1sent:13168,replies:1135,repliesE1:1050,bounces:425,pos:10,meetings:0},
-      {s:"6",sub:"E",prospects:11928,emails:23459,e1sent:11928,replies:541,repliesE1:451,bounces:499,pos:16,meetings:7},
-      {s:"13",sub:"H",prospects:52,emails:54,e1sent:52,replies:2,repliesE1:1,bounces:10,pos:2,meetings:2},
-      {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
-      {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
-      {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
-    ],
     last3: [
-      {s:"11",sub:"B",prospects:22120,emails:41367,e1sent:22120,replies:1816,repliesE1:1697,bounces:715,pos:15,meetings:1},
-      {s:"6",sub:"E",prospects:20540,emails:37921,e1sent:20540,replies:1708,repliesE1:1572,bounces:876,pos:32,meetings:10},
-      {s:"13",sub:"H",prospects:2226,emails:2251,e1sent:2226,replies:49,repliesE1:49,bounces:429,pos:19,meetings:7},
+      {s:"11",sub:"B",prospects:14035,emails:26192,e1sent:14035,replies:1201,repliesE1:1105,bounces:425,pos:10,meetings:0},
+      {s:"6",sub:"E",prospects:12621,emails:24152,e1sent:12621,replies:586,repliesE1:493,bounces:499,pos:16,meetings:7},
+      {s:"13",sub:"H",prospects:52,emails:54,e1sent:52,replies:2,repliesE1:1,bounces:10,pos:2,meetings:3},
       {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
       {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
       {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
     ],
     last4: [
-      {s:"11",sub:"B",prospects:34522,emails:65160,e1sent:34522,replies:2003,repliesE1:1843,bounces:1223,pos:22,meetings:2},
-      {s:"6",sub:"E",prospects:33260,emails:59721,e1sent:33260,replies:2211,repliesE1:2026,bounces:1321,pos:44,meetings:12},
-      {s:"13",sub:"H",prospects:2226,emails:2251,e1sent:2226,replies:49,repliesE1:49,bounces:429,pos:19,meetings:7},
+      {s:"11",sub:"B",prospects:22987,emails:42234,e1sent:22987,replies:1882,repliesE1:1751,bounces:715,pos:15,meetings:1},
+      {s:"6",sub:"E",prospects:21233,emails:38614,e1sent:21233,replies:1752,repliesE1:1610,bounces:876,pos:32,meetings:10},
+      {s:"13",sub:"H",prospects:2226,emails:2251,e1sent:2226,replies:49,repliesE1:49,bounces:429,pos:19,meetings:8},
       {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
       {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
       {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
     ]
   },
   jeff: [
-    {label:"Dec 21–27",partial:true,prospects:833,emails:833,e1sent:833,replies:54,repliesE1:45,bounces:0,pos:0,meetings:0},
+    {label:"Dec 28–Jan 3",partial:true,prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
+    {label:"Dec 21–27",partial:false,prospects:833,emails:833,e1sent:833,replies:55,repliesE1:46,bounces:0,pos:0,meetings:0},
     {label:"Dec 14–20",partial:false,prospects:4385,emails:7870,e1sent:4385,replies:266,repliesE1:238,bounces:170,pos:1,meetings:0},
     {label:"Dec 7–13",partial:false,prospects:4632,emails:8008,e1sent:4632,replies:222,repliesE1:187,bounces:176,pos:1,meetings:0},
-    {label:"Nov 30–Dec 6",partial:false,prospects:5455,emails:9894,e1sent:5455,replies:381,repliesE1:337,bounces:219,pos:3,meetings:0},
-    {label:"Nov 23–29",partial:false,prospects:5471,emails:9896,e1sent:5471,replies:198,repliesE1:146,bounces:251,pos:1,meetings:0}
+    {label:"Nov 30–Dec 6",partial:false,prospects:5455,emails:9894,e1sent:5455,replies:381,repliesE1:337,bounces:219,pos:3,meetings:0}
   ]
 };
 
