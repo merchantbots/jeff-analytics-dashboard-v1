@@ -150,7 +150,7 @@ tr.current-week td{background:rgba(99,102,241,.14);font-weight:600;}
 
 <script>
 const DATA = {
-  updatedIST: "27 Dec 2026, 12:13 AM IST",
+  updatedIST: "27 Dec 2026, 12:09 PM IST",
   banner: {
     weekly: {meetings:1, pos:0, goalM:30, goalP:100, dayOfWeek:5, weekdaysInWeek:5},
     monthly: {meetings:18, pos:64, goalM:120, goalP:400, dayElapsed:19, daysInMonth:23}
@@ -193,10 +193,10 @@ const DATA = {
     {d:"2026-12-12",day:"Sat",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-11",day:"Fri",e1:2638,e2:2392,e3:0,pos:3}
   ],
-  // weekly table, most recent first (11 rows). Dec 21-27 built on a Saturday with
-  // all 5 Mon-Fri sending days elapsed -> treated as complete per the Saturday rule.
+  // weekly table, most recent first (11 rows). Built Sunday -> Saturday rule does not
+  // apply; Dec 21-27 is the current (partial) week even though all 5 weekdays have sent.
   weekly: [
-    {label:"Dec 21–27",partial:false, prospects:1560,unique:1560,emails:1560,bounces:0,replies:124,e1sent:1560,repliesE1:105,pos:0,meetings:1},
+    {label:"Dec 21–27",partial:true, prospects:1560,unique:1560,emails:1560,bounces:0,replies:124,e1sent:1560,repliesE1:105,pos:0,meetings:1},
     {label:"Dec 14–20",partial:false,prospects:11552,unique:11508,emails:22785,bounces:431,replies:995,e1sent:11552,repliesE1:907,pos:7,meetings:4},
     {label:"Dec 7–13",partial:false,prospects:13596,unique:13495,emails:26055,bounces:515,replies:715,e1sent:13596,repliesE1:596,pos:23,meetings:7},
     {label:"Nov 30–Dec 6",partial:false,prospects:19738,unique:18999,emails:32701,bounces:1095,replies:1938,e1sent:19738,repliesE1:1819,pos:38,meetings:9},
@@ -246,7 +246,7 @@ const DATA = {
     ]
   },
   jeff: [
-    {label:"Dec 21–27",partial:false,prospects:833,emails:833,e1sent:833,replies:54,repliesE1:45,bounces:0,pos:0,meetings:0},
+    {label:"Dec 21–27",partial:true,prospects:833,emails:833,e1sent:833,replies:54,repliesE1:45,bounces:0,pos:0,meetings:0},
     {label:"Dec 14–20",partial:false,prospects:4385,emails:7870,e1sent:4385,replies:266,repliesE1:238,bounces:170,pos:1,meetings:0},
     {label:"Dec 7–13",partial:false,prospects:4632,emails:8008,e1sent:4632,replies:222,repliesE1:187,bounces:176,pos:1,meetings:0},
     {label:"Nov 30–Dec 6",partial:false,prospects:5455,emails:9894,e1sent:5455,replies:381,repliesE1:337,bounces:219,pos:3,meetings:0},
@@ -561,7 +561,7 @@ renderChart2();
 
 // ---------- Series Performance ----------
 const seriesWindows = [
-  {key:'current', label:'Current week'},
+  {key:'current', label:'Current week (partial)'},
   {key:'last1', label:'Last 1 week'},
   {key:'last2', label:'Last 2 weeks'},
   {key:'last3', label:'Last 3 weeks'},
