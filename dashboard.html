@@ -150,13 +150,14 @@ tr.current-week td{background:rgba(99,102,241,.14);font-weight:600;}
 
 <script>
 const DATA = {
-  updatedIST: "28 Dec 2026, 6:13 PM IST",
+  updatedIST: "29 Dec 2026, 12:13 AM IST",
   banner: {
-    weekly: {meetings:0, pos:0, goalM:30, goalP:100, dayOfWeek:1, weekdaysInWeek:5},
-    monthly: {meetings:18, pos:64, goalM:120, goalP:400, dayElapsed:20, daysInMonth:23}
+    weekly: {meetings:0, pos:0, goalM:30, goalP:100, dayOfWeek:2, weekdaysInWeek:5},
+    monthly: {meetings:18, pos:64, goalM:120, goalP:400, dayElapsed:21, daysInMonth:23}
   },
-  // 16 days, most recent first (Dec27 -> Dec12)
+  // 16 days, most recent first (Dec28 -> Dec13)
   daily: [
+    {d:"2026-12-28",day:"Mon",prospects:0,emails:0,replies:2,e1sent:0,repliesE1:2,pos:0,meetings:0},
     {d:"2026-12-27",day:"Sun",prospects:0,emails:0,replies:3,e1sent:0,repliesE1:2,pos:0,meetings:0},
     {d:"2026-12-26",day:"Sat",prospects:0,emails:0,replies:5,e1sent:0,repliesE1:5,pos:0,meetings:0},
     {d:"2026-12-25",day:"Fri",prospects:0,emails:0,replies:6,e1sent:0,repliesE1:6,pos:0,meetings:0},
@@ -171,11 +172,11 @@ const DATA = {
     {d:"2026-12-16",day:"Wed",prospects:2095,emails:4667,replies:126,e1sent:2095,repliesE1:100,pos:5,meetings:0},
     {d:"2026-12-15",day:"Tue",prospects:2333,emails:4487,replies:182,e1sent:2333,repliesE1:143,pos:0,meetings:1},
     {d:"2026-12-14",day:"Mon",prospects:2282,emails:4479,replies:345,e1sent:2282,repliesE1:320,pos:2,meetings:0},
-    {d:"2026-12-13",day:"Sun",prospects:0,emails:0,replies:23,e1sent:0,repliesE1:1,pos:0,meetings:0},
-    {d:"2026-12-12",day:"Sat",prospects:0,emails:0,replies:14,e1sent:0,repliesE1:2,pos:0,meetings:0}
+    {d:"2026-12-13",day:"Sun",prospects:0,emails:0,replies:23,e1sent:0,repliesE1:1,pos:0,meetings:0}
   ],
   // sequence breakdown, same 16 days most recent first
   seq: [
+    {d:"2026-12-28",day:"Mon",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-27",day:"Sun",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-26",day:"Sat",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-25",day:"Fri",e1:0,e2:0,e3:0,pos:0},
@@ -190,13 +191,12 @@ const DATA = {
     {d:"2026-12-16",day:"Wed",e1:2095,e2:2568,e3:0,pos:5},
     {d:"2026-12-15",day:"Tue",e1:2333,e2:2153,e3:0,pos:0},
     {d:"2026-12-14",day:"Mon",e1:2282,e2:2195,e3:0,pos:2},
-    {d:"2026-12-13",day:"Sun",e1:0,e2:0,e3:0,pos:0},
-    {d:"2026-12-12",day:"Sat",e1:0,e2:0,e3:0,pos:0}
+    {d:"2026-12-13",day:"Sun",e1:0,e2:0,e3:0,pos:0}
   ],
   // weekly table, most recent first (11 rows). Today (Mon Dec 28) starts a fresh week,
   // so Dec 21-27 is now a complete week and Dec 28-Jan 3 is the current (partial) week.
   weekly: [
-    {label:"Dec 28–Jan 3",partial:true, prospects:0,unique:0,emails:0,bounces:0,replies:0,e1sent:0,repliesE1:0,pos:0,meetings:0},
+    {label:"Dec 28–Jan 3",partial:true, prospects:0,unique:0,emails:0,bounces:0,replies:2,e1sent:0,repliesE1:2,pos:0,meetings:0},
     {label:"Dec 21–27",partial:false,prospects:1560,unique:1560,emails:1560,bounces:0,replies:125,e1sent:1560,repliesE1:105,pos:0,meetings:1},
     {label:"Dec 14–20",partial:false,prospects:11552,unique:11508,emails:22785,bounces:431,replies:995,e1sent:11552,repliesE1:907,pos:7,meetings:4},
     {label:"Dec 7–13",partial:false,prospects:13596,unique:13495,emails:26055,bounces:515,replies:715,e1sent:13596,repliesE1:596,pos:23,meetings:7},
@@ -209,7 +209,9 @@ const DATA = {
     {label:"Oct 19–25",partial:false,prospects:30359,unique:26331,emails:55375,bounces:917,replies:822,e1sent:30359,repliesE1:665,pos:40,meetings:12}
   ],
   series: {
-    current: [],
+    current: [
+      {s:"11",sub:"B",prospects:0,emails:0,e1sent:0,replies:2,repliesE1:2,bounces:0,pos:0,meetings:0}
+    ],
     last1: [
       {s:"11",sub:"B",prospects:867,emails:867,e1sent:867,replies:74,repliesE1:60,bounces:0,pos:0,meetings:0},
       {s:"6",sub:"E",prospects:693,emails:693,e1sent:693,replies:51,repliesE1:45,bounces:0,pos:0,meetings:0},
@@ -239,7 +241,7 @@ const DATA = {
     ]
   },
   jeff: [
-    {label:"Dec 28–Jan 3",partial:true,prospects:0,emails:0,e1sent:0,replies:3,repliesE1:3,bounces:0,pos:0,meetings:0},
+    {label:"Dec 28–Jan 3",partial:true,prospects:0,emails:0,e1sent:0,replies:10,repliesE1:8,bounces:0,pos:0,meetings:0},
     {label:"Dec 21–27",partial:false,prospects:833,emails:833,e1sent:833,replies:55,repliesE1:46,bounces:0,pos:0,meetings:0},
     {label:"Dec 14–20",partial:false,prospects:4385,emails:7870,e1sent:4385,replies:266,repliesE1:238,bounces:170,pos:1,meetings:0},
     {label:"Dec 7–13",partial:false,prospects:4632,emails:8008,e1sent:4632,replies:222,repliesE1:187,bounces:176,pos:1,meetings:0},
