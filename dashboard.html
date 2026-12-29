@@ -150,14 +150,14 @@ tr.current-week td{background:rgba(99,102,241,.14);font-weight:600;}
 
 <script>
 const DATA = {
-  updatedIST: "29 Dec 2026, 12:13 AM IST",
+  updatedIST: "29 Dec 2026, 12:10 PM IST",
   banner: {
     weekly: {meetings:0, pos:0, goalM:30, goalP:100, dayOfWeek:2, weekdaysInWeek:5},
     monthly: {meetings:18, pos:64, goalM:120, goalP:400, dayElapsed:21, daysInMonth:23}
   },
   // 16 days, most recent first (Dec28 -> Dec13)
   daily: [
-    {d:"2026-12-28",day:"Mon",prospects:0,emails:0,replies:2,e1sent:0,repliesE1:2,pos:0,meetings:0},
+    {d:"2026-12-28",day:"Mon",prospects:0,emails:0,replies:4,e1sent:0,repliesE1:4,pos:0,meetings:0},
     {d:"2026-12-27",day:"Sun",prospects:0,emails:0,replies:3,e1sent:0,repliesE1:2,pos:0,meetings:0},
     {d:"2026-12-26",day:"Sat",prospects:0,emails:0,replies:5,e1sent:0,repliesE1:5,pos:0,meetings:0},
     {d:"2026-12-25",day:"Fri",prospects:0,emails:0,replies:6,e1sent:0,repliesE1:6,pos:0,meetings:0},
@@ -196,7 +196,7 @@ const DATA = {
   // weekly table, most recent first (11 rows). Today (Mon Dec 28) starts a fresh week,
   // so Dec 21-27 is now a complete week and Dec 28-Jan 3 is the current (partial) week.
   weekly: [
-    {label:"Dec 28–Jan 3",partial:true, prospects:0,unique:0,emails:0,bounces:0,replies:2,e1sent:0,repliesE1:2,pos:0,meetings:0},
+    {label:"Dec 28–Jan 3",partial:true, prospects:0,unique:0,emails:0,bounces:0,replies:5,e1sent:0,repliesE1:5,pos:0,meetings:0},
     {label:"Dec 21–27",partial:false,prospects:1560,unique:1560,emails:1560,bounces:0,replies:125,e1sent:1560,repliesE1:105,pos:0,meetings:1},
     {label:"Dec 14–20",partial:false,prospects:11552,unique:11508,emails:22785,bounces:431,replies:995,e1sent:11552,repliesE1:907,pos:7,meetings:4},
     {label:"Dec 7–13",partial:false,prospects:13596,unique:13495,emails:26055,bounces:515,replies:715,e1sent:13596,repliesE1:596,pos:23,meetings:7},
@@ -210,7 +210,8 @@ const DATA = {
   ],
   series: {
     current: [
-      {s:"11",sub:"B",prospects:0,emails:0,e1sent:0,replies:2,repliesE1:2,bounces:0,pos:0,meetings:0}
+      {s:"6",sub:"E",prospects:0,emails:0,e1sent:0,replies:2,repliesE1:2,bounces:0,pos:0,meetings:0},
+      {s:"11",sub:"B",prospects:0,emails:0,e1sent:0,replies:3,repliesE1:3,bounces:0,pos:0,meetings:0}
     ],
     last1: [
       {s:"11",sub:"B",prospects:867,emails:867,e1sent:867,replies:74,repliesE1:60,bounces:0,pos:0,meetings:0},
@@ -218,30 +219,30 @@ const DATA = {
       {s:"13",sub:"H",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:1}
     ],
     last2: [
-      {s:"11",sub:"B",prospects:7120,emails:12786,e1sent:7120,replies:786,repliesE1:727,bounces:208,pos:4,meetings:0},
-      {s:"6",sub:"E",prospects:5992,emails:11559,e1sent:5992,replies:322,repliesE1:279,bounces:223,pos:1,meetings:2},
+      {s:"11",sub:"B",prospects:7120,emails:12786,e1sent:7120,replies:792,repliesE1:731,bounces:208,pos:4,meetings:0},
+      {s:"6",sub:"E",prospects:5992,emails:11559,e1sent:5992,replies:328,repliesE1:281,bounces:223,pos:1,meetings:2},
       {s:"13",sub:"H",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:2},
       {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
     ],
     last3: [
-      {s:"11",sub:"B",prospects:14035,emails:26192,e1sent:14035,replies:1201,repliesE1:1105,bounces:425,pos:10,meetings:0},
-      {s:"6",sub:"E",prospects:12621,emails:24152,e1sent:12621,replies:586,repliesE1:493,bounces:499,pos:16,meetings:7},
+      {s:"11",sub:"B",prospects:14035,emails:26192,e1sent:14035,replies:1227,repliesE1:1111,bounces:433,pos:10,meetings:0},
+      {s:"6",sub:"E",prospects:12621,emails:24152,e1sent:12621,replies:606,repliesE1:496,bounces:503,pos:16,meetings:7},
       {s:"13",sub:"H",prospects:52,emails:54,e1sent:52,replies:2,repliesE1:1,bounces:10,pos:2,meetings:3},
       {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
       {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
       {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
     ],
     last4: [
-      {s:"11",sub:"B",prospects:22987,emails:42234,e1sent:22987,replies:1882,repliesE1:1751,bounces:715,pos:15,meetings:1},
-      {s:"6",sub:"E",prospects:21233,emails:38614,e1sent:21233,replies:1752,repliesE1:1610,bounces:876,pos:32,meetings:10},
-      {s:"13",sub:"H",prospects:2226,emails:2251,e1sent:2226,replies:49,repliesE1:49,bounces:429,pos:19,meetings:8},
+      {s:"6",sub:"E",prospects:21233,emails:38614,e1sent:21233,replies:1796,repliesE1:1619,bounces:882,pos:32,meetings:10},
+      {s:"11",sub:"B",prospects:22987,emails:42234,e1sent:22987,replies:1927,repliesE1:1759,bounces:730,pos:15,meetings:1},
+      {s:"13",sub:"H",prospects:2226,emails:2251,e1sent:2226,replies:50,repliesE1:49,bounces:429,pos:19,meetings:8},
       {s:"13",sub:"G",prospects:0,emails:2,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:0,meetings:0},
       {s:"5",sub:"B",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1},
       {s:"(unknown)",sub:"",prospects:0,emails:0,e1sent:0,replies:0,repliesE1:0,bounces:0,pos:1,meetings:1}
     ]
   },
   jeff: [
-    {label:"Dec 28–Jan 3",partial:true,prospects:0,emails:0,e1sent:0,replies:10,repliesE1:8,bounces:0,pos:0,meetings:0},
+    {label:"Dec 28–Jan 3",partial:true,prospects:0,emails:0,e1sent:0,replies:11,repliesE1:9,bounces:0,pos:0,meetings:0},
     {label:"Dec 21–27",partial:false,prospects:833,emails:833,e1sent:833,replies:55,repliesE1:46,bounces:0,pos:0,meetings:0},
     {label:"Dec 14–20",partial:false,prospects:4385,emails:7870,e1sent:4385,replies:266,repliesE1:238,bounces:170,pos:1,meetings:0},
     {label:"Dec 7–13",partial:false,prospects:4632,emails:8008,e1sent:4632,replies:222,repliesE1:187,bounces:176,pos:1,meetings:0},
