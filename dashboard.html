@@ -150,13 +150,14 @@ tr.current-week td{background:rgba(99,102,241,.14);font-weight:600;}
 
 <script>
 const DATA = {
-  updatedIST: "1 Jan 2027, 6:08 PM IST",
+  updatedIST: "2 Jan 2027, 12:10 AM IST",
   banner: {
     weekly: {meetings:0, pos:0, goalM:30, goalP:100, dayOfWeek:5, weekdaysInWeek:5},
     monthly: {meetings:0, pos:0, goalM:120, goalP:400, dayElapsed:1, daysInMonth:21}
   },
-  // 16 days, most recent first (Dec31 -> Dec16)
+  // 16 days, most recent first (Jan1 -> Dec17)
   daily: [
+    {d:"2027-01-01",day:"Fri",prospects:0,emails:0,replies:4,e1sent:0,repliesE1:3,pos:0,meetings:0},
     {d:"2026-12-31",day:"Thu",prospects:0,emails:0,replies:6,e1sent:0,repliesE1:5,pos:0,meetings:0},
     {d:"2026-12-30",day:"Wed",prospects:0,emails:0,replies:3,e1sent:0,repliesE1:3,pos:0,meetings:0},
     {d:"2026-12-29",day:"Tue",prospects:0,emails:0,replies:6,e1sent:0,repliesE1:5,pos:0,meetings:0},
@@ -171,11 +172,11 @@ const DATA = {
     {d:"2026-12-20",day:"Sun",prospects:0,emails:0,replies:10,e1sent:0,repliesE1:10,pos:0,meetings:0},
     {d:"2026-12-19",day:"Sat",prospects:0,emails:0,replies:8,e1sent:0,repliesE1:3,pos:0,meetings:0},
     {d:"2026-12-18",day:"Fri",prospects:2368,emails:4396,replies:156,e1sent:2368,repliesE1:123,pos:0,meetings:3},
-    {d:"2026-12-17",day:"Thu",prospects:2474,emails:4756,replies:251,e1sent:2474,repliesE1:215,pos:0,meetings:0},
-    {d:"2026-12-16",day:"Wed",prospects:2095,emails:4667,replies:126,e1sent:2095,repliesE1:100,pos:5,meetings:0}
+    {d:"2026-12-17",day:"Thu",prospects:2474,emails:4756,replies:251,e1sent:2474,repliesE1:215,pos:0,meetings:0}
   ],
   // sequence breakdown, same 16 days most recent first
   seq: [
+    {d:"2027-01-01",day:"Fri",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-31",day:"Thu",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-30",day:"Wed",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-29",day:"Tue",e1:0,e2:0,e3:0,pos:0},
@@ -190,12 +191,12 @@ const DATA = {
     {d:"2026-12-20",day:"Sun",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-19",day:"Sat",e1:0,e2:0,e3:0,pos:0},
     {d:"2026-12-18",day:"Fri",e1:2368,e2:2028,e3:0,pos:0},
-    {d:"2026-12-17",day:"Thu",e1:2474,e2:2282,e3:0,pos:0},
-    {d:"2026-12-16",day:"Wed",e1:2095,e2:2568,e3:0,pos:5}
+    {d:"2026-12-17",day:"Thu",e1:2474,e2:2282,e3:0,pos:0}
   ],
-  // weekly table, most recent first (11 rows). Current week is Mon Dec 28 - today (Fri Jan 1, partial).
+  // weekly table, most recent first (11 rows). Built on a Saturday: per the Saturday rule,
+  // the current Mon-Fri (Dec28-Jan3) is treated as complete for sending purposes, not partial.
   weekly: [
-    {label:"Dec 28–Jan 3",partial:true, prospects:0,unique:0,emails:0,bounces:0,replies:14,e1sent:0,repliesE1:13,pos:0,meetings:0},
+    {label:"Dec 28–Jan 3",partial:false,current:true,prospects:0,unique:0,emails:0,bounces:0,replies:23,e1sent:0,repliesE1:20,pos:0,meetings:0},
     {label:"Dec 21–27",partial:false,prospects:1560,unique:1560,emails:1560,bounces:0,replies:125,e1sent:1560,repliesE1:105,pos:0,meetings:1},
     {label:"Dec 14–20",partial:false,prospects:11552,unique:11508,emails:22785,bounces:431,replies:995,e1sent:11552,repliesE1:907,pos:7,meetings:4},
     {label:"Dec 7–13",partial:false,prospects:13596,unique:13495,emails:26055,bounces:515,replies:715,e1sent:13596,repliesE1:596,pos:23,meetings:7},
@@ -241,7 +242,7 @@ const DATA = {
     ]
   },
   jeff: [
-    {label:"Dec 28–Jan 3",partial:true,prospects:0,emails:0,e1sent:0,replies:17,repliesE1:14,bounces:0,pos:0,meetings:0},
+    {label:"Dec 28–Jan 3",partial:false,current:true,prospects:0,emails:0,e1sent:0,replies:38,repliesE1:33,bounces:0,pos:0,meetings:0},
     {label:"Dec 21–27",partial:false,prospects:833,emails:833,e1sent:833,replies:55,repliesE1:46,bounces:0,pos:0,meetings:0},
     {label:"Dec 14–20",partial:false,prospects:4385,emails:7870,e1sent:4385,replies:266,repliesE1:238,bounces:170,pos:1,meetings:0},
     {label:"Dec 7–13",partial:false,prospects:4632,emails:8008,e1sent:4632,replies:222,repliesE1:187,bounces:176,pos:1,meetings:0},
@@ -359,7 +360,7 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
 function renderWeeklyTable(){
   let html = `<tr><th>Week</th><th>Prospects</th><th>Unique Prospects</th><th>Emails</th><th>Bounce Rate</th><th>Replies</th><th>Reply Rate</th><th>Email 1 Reply Rate</th><th>Positive Replies</th><th>Pos. Reply Rate</th><th>Pos. Reply Rate (unique)</th><th>Reply&rarr;Pos. Rate</th><th>Meetings</th><th>Booking Rate</th><th>Pos. Reply to Booking Rate</th></tr>`;
   DATA.weekly.forEach(r=>{
-    const cls = r.partial ? 'current-week' : '';
+    const cls = (r.partial || r.current) ? 'current-week' : '';
     const label = r.label + (r.partial?' (partial)':'');
     const posToBooking = r.pos>0 ? pct(r.meetings,r.pos) : '—';
     html += `<tr class="${cls}">
@@ -596,7 +597,7 @@ renderSeriesTable();
 (function renderJeff(){
   let html = `<tr><th>Week</th><th>Prospects</th><th>Emails</th><th>Bounce Rate</th><th>Replies</th><th>Reply Rate</th><th>Email 1 Reply Rate</th><th>Positive Replies</th><th>Pos. Reply Rate</th><th>Reply&rarr;Pos. Rate</th><th>Meetings</th><th>Booking Rate</th><th>Pos. Reply to Booking Rate</th></tr>`;
   DATA.jeff.forEach(r=>{
-    const cls = r.partial ? 'current-week' : '';
+    const cls = (r.partial || r.current) ? 'current-week' : '';
     const label = r.label + (r.partial?' (partial)':'');
     const posToBooking = r.pos>0 ? pct(r.meetings,r.pos) : '—';
     html += `<tr class="${cls}">
